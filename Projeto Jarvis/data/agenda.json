@@ -1,0 +1,67 @@
+{
+  "events": [
+    {
+      "id": "evt-001",
+      "type": "aula",
+      "subject": "Inteligência Artificial",
+      "date": "2026-05-23",
+      "time": "08:00",
+      "location": "Sala 101",
+      "notes": "Capítulo 9 — Redes Neurais Profundas"
+    },
+    {
+      "id": "evt-002",
+      "type": "aula",
+      "subject": "Banco de Dados II",
+      "date": "2026-05-23",
+      "time": "10:00",
+      "location": "Laboratório 3",
+      "notes": "Exercícios de SQL avançado"
+    },
+    {
+      "id": "evt-003",
+      "type": "prova",
+      "subject": "Cálculo III",
+      "date": "2026-05-24",
+      "time": "14:00",
+      "location": "Auditório B",
+      "notes": "Conteúdo: Integrais múltiplas e séries de Taylor"
+    },
+    {
+      "id": "evt-004",
+      "type": "aula",
+      "subject": "Engenharia de Software",
+      "date": "2026-05-20",
+      "time": "08:00",
+      "location": "Sala 205",
+      "notes": "Padrões de Projeto — Strategy e Observer"
+    },
+    {
+      "id": "evt-005",
+      "type": "aula",
+      "subject": "Inteligência Artificial",
+      "date": "2026-05-22",
+      "time": "08:00",
+      "location": "Sala 101",
+      "notes": "Capítulo 10 — Aprendizado por Reforço"
+    },
+    {
+      "id": "evt-006",
+      "type": "prova",
+      "subject": "Banco de Dados II",
+      "date": "2026-05-22",
+      "time": "10:00",
+      "location": "Sala 303",
+      "notes": "Prova prática — Normalização e Índices"
+    },
+    {
+      "id": "evt-007",
+      "type": "aula",
+      "subject": "Sistemas Operacionais",
+      "date": "2026-05-22",
+      "time": "16:00",
+      "location": "Sala 102",
+      "notes": "Gerenciamento de memória virtual"
+    }
+  ]
+}

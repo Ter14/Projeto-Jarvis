@@ -1,0 +1,17 @@
+# JARVIS Acadêmico — Dependências Python
+# Instale com: pip install -r requirements.txt
+
+# ── LLM client (compatível com OpenAI API) ──────────────────────────────────
+openai>=1.35.0
+
+# ── RAG — Embeddings ─────────────────────────────────────────────────────────
+sentence-transformers>=2.7.0   # modelo de embeddings (all-MiniLM-L6-v2)
+faiss-cpu>=1.8.0                # índice vetorial (use faiss-gpu se tiver GPU)
+
+# ── RAG — Leitura de PDF ─────────────────────────────────────────────────────
+pdfplumber>=0.11.0              # extração de texto de PDFs
+
+# ── Dependências transitivas (geralmente instaladas automaticamente) ─────────
+numpy>=1.26.0
+torch>=2.2.0                    # requerido pelo sentence-transformers
+transformers>=4.40.0            # requerido pelo sentence-transformers

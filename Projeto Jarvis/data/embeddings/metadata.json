@@ -1,0 +1,677 @@
+[
+  {
+    "chunk_id": "banco_de_dados.txt::0",
+    "source": "banco_de_dados.txt",
+    "text": "BANCO DE DADOS\nDisciplina: Banco de Dados — Tecnologia da Informação\n\n=== CAPÍTULO 1: FUNDAMENTOS ===\n\n1.1 Conceitos Básicos\nUm banco de dados é uma coleção organizada de dados relacionados, gerenciada por um SGBD (Sistema Gerenciador de Banco de Dados). O SGBD fornece mecanismos para armazenar, recuperar, atualizar e gerenciar dados com segurança e eficiência.\n\nVantagens do SGBD:\n • Redução de redundância e inconsistência\n • Compartilhamento de dados\n • Controle de acesso e segurança\n • Backup"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::1",
+    "source": "banco_de_dados.txt",
+    "text": "tência\n • Compartilhamento de dados\n • Controle de acesso e segurança\n • Backup e recuperação\n • Integridade dos dados\n\n1.2 Modelos de Dados\n • Relacional: dados em tabelas com linhas e colunas (MySQL, PostgreSQL, Oracle)\n • Orientado a documentos: dados em JSON/BSON (MongoDB)\n • Chave-valor: pares simples (Redis, DynamoDB)\n • Grafos: nós e arestas (Neo4j)\n • Colunar: otimizado para análise (Cassandra, HBase)\n\n=== CAPÍTULO 2: MODELO RELACIONAL ===\n\n2.1 Conceitos\n • Tabela (Relação): estrutura bi"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::2",
+    "source": "banco_de_dados.txt",
+    "text": "PÍTULO 2: MODELO RELACIONAL ===\n\n2.1 Conceitos\n • Tabela (Relação): estrutura bidimensional com linhas e colunas\n • Tupla (Linha): um registro na tabela\n • Atributo (Coluna): característica da entidade\n • Domínio: conjunto de valores válidos para um atributo\n • Chave primária (PK): identifica unicamente cada tupla\n • Chave estrangeira (FK): referencia a PK de outra tabela\n\n2.2 Restrições de Integridade\n • Integridade de entidade: PK não pode ser NULL\n • Integridade referencial: FK deve referenci"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::3",
+    "source": "banco_de_dados.txt",
+    "text": "de entidade: PK não pode ser NULL\n • Integridade referencial: FK deve referenciar PK existente ou ser NULL\n • Integridade de domínio: valores devem pertencer ao domínio definido\n\n=== CAPÍTULO 3: SQL ===\n\n3.1 DDL (Data Definition Language)\n```sql\n-- Criar tabela\nCREATE TABLE aluno (\n id INT PRIMARY KEY AUTO_INCREMENT,\n nome VARCHAR(100) NOT NULL,\n email VARCHAR(100) UNIQUE,\n matricula CHAR(8),\n curso_id INT,\n FOREIGN KEY (curso_id) REFERENCES curso(id)\n);\n\n-- Alterar tabela\nALTER TABLE aluno ADD"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::4",
+    "source": "banco_de_dados.txt",
+    "text": "KEY (curso_id) REFERENCES curso(id)\n);\n\n-- Alterar tabela\nALTER TABLE aluno ADD COLUMN data_nascimento DATE;\n\n-- Remover tabela\nDROP TABLE aluno;\n```\n\n3.2 DML (Data Manipulation Language)\n```sql\n-- Inserir\nINSERT INTO aluno (nome, email, matricula) VALUES ('Ana Silva', 'ana@email.com', '20240001');\n\n-- Consultar\nSELECT nome, email FROM aluno WHERE curso_id = 1 ORDER BY nome;\n\n-- Atualizar\nUPDATE aluno SET email = 'novo@email.com' WHERE id = 1;\n\n-- Remover\nDELETE FROM aluno WHERE id = 1;\n```\n\n3."
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::5",
+    "source": "banco_de_dados.txt",
+    "text": "ovo@email.com' WHERE id = 1;\n\n-- Remover\nDELETE FROM aluno WHERE id = 1;\n```\n\n3.3 Joins\n```sql\n-- INNER JOIN: apenas registros com correspondência em ambas as tabelas\nSELECT a.nome, c.nome AS curso\nFROM aluno a\nINNER JOIN curso c ON a.curso_id = c.id;\n\n-- LEFT JOIN: todos os registros da tabela esquerda\nSELECT a.nome, c.nome AS curso\nFROM aluno a\nLEFT JOIN curso c ON a.curso_id = c.id;\n```\n\n3.4 Funções de Agregação\n```sql\nSELECT curso_id,\n COUNT(*) AS total_alunos,\n AVG(nota) AS media,\n MAX(nota"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::6",
+    "source": "banco_de_dados.txt",
+    "text": "``sql\nSELECT curso_id,\n COUNT(*) AS total_alunos,\n AVG(nota) AS media,\n MAX(nota) AS maior_nota,\n MIN(nota) AS menor_nota\nFROM matricula\nGROUP BY curso_id\nHAVING COUNT(*) > 10;\n```\n\n=== CAPÍTULO 4: NORMALIZAÇÃO ===\n\n4.1 Objetivo\nNormalização é o processo de organizar as tabelas para reduzir redundância e dependências problemáticas, facilitando a manutenção e garantindo integridade.\n\n4.2 Formas Normais\n\nPrimeira Forma Normal (1FN):\n • Todos os atributos devem ser atômicos (indivisíveis)\n • Não po"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::7",
+    "source": "banco_de_dados.txt",
+    "text": "Normal (1FN):\n • Todos os atributos devem ser atômicos (indivisíveis)\n • Não pode haver grupos repetitivos\n • Exemplo de violação: coluna \"telefones\" com múltiplos valores\n\nSegunda Forma Normal (2FN):\n • Estar na 1FN\n • Todo atributo não-chave deve depender da chave primária completa\n • Elimina dependências parciais (relevante para chaves compostas)\n\nTerceira Forma Normal (3FN):\n • Estar na 2FN\n • Nenhum atributo não-chave deve depender de outro atributo não-chave\n • Elimina dependências transi"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::8",
+    "source": "banco_de_dados.txt",
+    "text": "o-chave deve depender de outro atributo não-chave\n • Elimina dependências transitivas\n • Exemplo de violação: tabela com cidade e estado, onde estado depende de cidade\n\nForma Normal de Boyce-Codd (BCNF):\n • Versão mais rígida da 3FN\n • Todo determinante deve ser uma superchave\n\n=== CAPÍTULO 5: ÍNDICES E PERFORMANCE ===\n\n5.1 Índices\nÍndices são estruturas de dados auxiliares (geralmente B-Tree) que aceleram consultas.\n\n```sql\n-- Criar índice simples\nCREATE INDEX idx_aluno_nome ON aluno(nome);\n\n--"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::9",
+    "source": "banco_de_dados.txt",
+    "text": "```sql\n-- Criar índice simples\nCREATE INDEX idx_aluno_nome ON aluno(nome);\n\n-- Índice composto\nCREATE INDEX idx_matricula_periodo ON matricula(aluno_id, periodo);\n```\n\nQuando usar índices:\n • Colunas usadas frequentemente em WHERE, JOIN, ORDER BY\n • Tabelas grandes com muitas consultas de leitura\n\nDesvantagens:\n • Ocupam espaço em disco\n • Tornam INSERT, UPDATE e DELETE mais lentos\n\n5.2 Explain e Otimização\nO comando EXPLAIN mostra como o banco de dados executará uma consulta, revelando se usa"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::10",
+    "source": "banco_de_dados.txt",
+    "text": "do EXPLAIN mostra como o banco de dados executará uma consulta, revelando se usa índices ou faz full table scan.\n\n=== CAPÍTULO 6: TRANSAÇÕES E ACID ===\n\n6.1 Propriedades ACID\n • Atomicidade: a transação executa completamente ou não executa nada\n • Consistência: o banco permanece em estado válido antes e após a transação\n • Isolamento: transações concorrentes não interferem entre si\n • Durabilidade: dados confirmados (committed) são persistidos permanentemente\n\n6.2 Controle de Transações\n```sql\nB"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::11",
+    "source": "banco_de_dados.txt",
+    "text": "(committed) são persistidos permanentemente\n\n6.2 Controle de Transações\n```sql\nBEGIN TRANSACTION;\n UPDATE conta SET saldo = saldo - 100 WHERE id = 1;\n UPDATE conta SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT; -- confirma as alterações\n-- ou ROLLBACK para desfazer\n```\n\n6.3 Níveis de Isolamento\n • READ UNCOMMITTED: lê dados não confirmados (dirty read)\n • READ COMMITTED: lê apenas dados confirmados\n • REPEATABLE READ: garante leituras consistentes na mesma transação\n • SERIALIZABLE: isolamento má"
+  },
+  {
+    "chunk_id": "banco_de_dados.txt::12",
+    "source": "banco_de_dados.txt",
+    "text": "garante leituras consistentes na mesma transação\n • SERIALIZABLE: isolamento máximo, transações executam como se fossem sequenciais"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::0",
+    "source": "computacao_em_nuvem.txt",
+    "text": "COMPUTAÇÃO EM NUVEM\nDisciplina: Computação em Nuvem — Tecnologia da Informação\n\n=== CAPÍTULO 1: FUNDAMENTOS ===\n\n1.1 O que é Cloud Computing?\nComputação em nuvem é o fornecimento de serviços de TI (servidores, armazenamento, bancos de dados, redes, software) pela internet (\"nuvem\"), com pagamento pelo uso (pay-as-you-go).\n\nCaracterísticas essenciais (NIST):\n • Autoatendimento sob demanda: provisionar recursos sem interação humana\n • Amplo acesso à rede: disponível via internet em qualquer dispos"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::1",
+    "source": "computacao_em_nuvem.txt",
+    "text": "eração humana\n • Amplo acesso à rede: disponível via internet em qualquer dispositivo\n • Pool de recursos: recursos compartilhados entre múltiplos clientes\n • Elasticidade rápida: escalar para cima ou baixo rapidamente\n • Serviço medido: cobrança baseada no consumo real\n\n1.2 Modelos de Serviço\n\nIaaS (Infrastructure as a Service):\nFornece infraestrutura virtualizada (VMs, armazenamento, redes).\nO cliente gerencia: SO, middleware, aplicações.\nExemplos: AWS EC2, Google Compute Engine, Azure VMs.\n\nP"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::2",
+    "source": "computacao_em_nuvem.txt",
+    "text": "middleware, aplicações.\nExemplos: AWS EC2, Google Compute Engine, Azure VMs.\n\nPaaS (Platform as a Service):\nFornece plataforma para desenvolvimento e deploy de aplicações.\nO cliente gerencia: apenas as aplicações e dados.\nExemplos: Heroku, Google App Engine, AWS Elastic Beanstalk.\n\nSaaS (Software as a Service):\nFornece software completo via internet.\nO cliente usa: apenas o software.\nExemplos: Gmail, Office 365, Salesforce, Zoom.\n\nFaaS (Function as a Service) / Serverless:\nExecuta funções indiv"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::3",
+    "source": "computacao_em_nuvem.txt",
+    "text": "esforce, Zoom.\n\nFaaS (Function as a Service) / Serverless:\nExecuta funções individuais sob demanda, sem gerenciar servidores.\nExemplos: AWS Lambda, Google Cloud Functions, Azure Functions.\n\n1.3 Modelos de Implantação\n • Nuvem pública: infraestrutura de terceiros (AWS, Azure, GCP)\n • Nuvem privada: infraestrutura própria da organização\n • Nuvem híbrida: combinação de pública e privada\n • Multicloud: uso de múltiplos provedores de nuvem\n\n=== CAPÍTULO 2: PRINCIPAIS PROVEDORES ===\n\n2.1 AWS (Amazon W"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::4",
+    "source": "computacao_em_nuvem.txt",
+    "text": "rovedores de nuvem\n\n=== CAPÍTULO 2: PRINCIPAIS PROVEDORES ===\n\n2.1 AWS (Amazon Web Services)\nMaior provedor de nuvem do mundo (32% do mercado).\n\nServiços principais:\n • EC2: máquinas virtuais (Elastic Compute Cloud)\n • S3: armazenamento de objetos (Simple Storage Service)\n • RDS: banco de dados relacional gerenciado\n • Lambda: computação serverless\n • VPC: rede virtual privada\n • IAM: gerenciamento de identidade e acesso\n • CloudWatch: monitoramento e logs\n\n2.2 Microsoft Azure\nSegundo maior prov"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::5",
+    "source": "computacao_em_nuvem.txt",
+    "text": "esso\n • CloudWatch: monitoramento e logs\n\n2.2 Microsoft Azure\nSegundo maior provedor (22% do mercado). Forte integração com produtos Microsoft.\n\nServiços principais:\n • Azure VMs, Azure Blob Storage\n • Azure SQL Database\n • Azure Functions\n • Azure Active Directory\n • Azure DevOps\n\n2.3 Google Cloud Platform (GCP)\nTerceiro maior provedor. Forte em IA/ML e Kubernetes.\n\nServiços principais:\n • Compute Engine, Cloud Storage\n • BigQuery: data warehouse para análise\n • Kubernetes Engine (GKE)\n • Verte"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::6",
+    "source": "computacao_em_nuvem.txt",
+    "text": "age\n • BigQuery: data warehouse para análise\n • Kubernetes Engine (GKE)\n • Vertex AI: plataforma de ML\n • Cloud Spanner: banco global\n\n=== CAPÍTULO 3: VIRTUALIZAÇÃO E CONTÊINERES ===\n\n3.1 Virtualização\nPermite executar múltiplos sistemas operacionais em um único hardware físico usando um hypervisor.\n\nTipos de hypervisor:\n • Tipo 1 (bare-metal): executa diretamente no hardware (VMware ESXi, Hyper-V)\n • Tipo 2 (hosted): executa sobre um SO hospedeiro (VirtualBox, VMware Workstation)\n\n3.2 Contêiner"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::7",
+    "source": "computacao_em_nuvem.txt",
+    "text": ": executa sobre um SO hospedeiro (VirtualBox, VMware Workstation)\n\n3.2 Contêineres\nContêineres empacotam uma aplicação e suas dependências em uma unidade isolada, compartilhando o kernel do SO hospedeiro. Mais leves e rápidos que VMs.\n\nDocker:\n```bash\n# Criar imagem\ndocker build -t minha-app:1.0 .\n\n# Executar contêiner\ndocker run -d -p 8080:80 --name meu-app minha-app:1.0\n\n# Listar contêineres\ndocker ps\n\n# Parar e remover\ndocker stop meu-app && docker rm meu-app\n```\n\nDocker Compose (múltiplos se"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::8",
+    "source": "computacao_em_nuvem.txt",
+    "text": "mover\ndocker stop meu-app && docker rm meu-app\n```\n\nDocker Compose (múltiplos serviços):\n```yaml\nversion: '3.8'\nservices:\n web:\n build: .\n ports:\n - \"8000:8000\"\n depends_on:\n - db\n db:\n image: postgres:15\n environment:\n POSTGRES_PASSWORD: senha123\n```\n\n3.3 Kubernetes (K8s)\nOrquestrador de contêineres para implantação, escalonamento e gerenciamento automatizado.\n\nConceitos:\n • Pod: menor unidade, um ou mais contêineres\n • Deployment: gerencia réplicas de pods\n • Service: expõe pods na rede\n • Ing"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::9",
+    "source": "computacao_em_nuvem.txt",
+    "text": "s\n • Deployment: gerencia réplicas de pods\n • Service: expõe pods na rede\n • Ingress: roteamento HTTP externo\n • ConfigMap/Secret: configurações e segredos\n\n=== CAPÍTULO 4: ESCALABILIDADE E ALTA DISPONIBILIDADE ===\n\n4.1 Escalabilidade\n • Vertical (Scale Up): aumentar recursos de um servidor (CPU, RAM)\n • Horizontal (Scale Out): adicionar mais servidores\n\n4.2 Load Balancing\nDistribui tráfego entre múltiplos servidores.\nAlgoritmos: Round Robin, Least Connections, IP Hash.\n\n4.3 Alta Disponibilidade"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::10",
+    "source": "computacao_em_nuvem.txt",
+    "text": ".\nAlgoritmos: Round Robin, Least Connections, IP Hash.\n\n4.3 Alta Disponibilidade\n • SLA (Service Level Agreement): acordo de nível de serviço\n • 99.9% = ~8.7 horas de downtime/ano\n • 99.99% = ~52 minutos de downtime/ano\n • 99.999% = ~5 minutos de downtime/ano\n\nEstratégias:\n • Replicação: múltiplas instâncias do serviço\n • Failover automático: troca automática em caso de falha\n • Multi-AZ: distribuição em zonas de disponibilidade\n\n4.4 CDN (Content Delivery Network)\nRede de servidores distribuídos"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::11",
+    "source": "computacao_em_nuvem.txt",
+    "text": "ponibilidade\n\n4.4 CDN (Content Delivery Network)\nRede de servidores distribuídos globalmente que serve conteúdo a partir do servidor mais próximo do usuário. Reduz latência e aumenta disponibilidade.\nExemplos: CloudFront (AWS), Cloudflare, Fastly.\n\n=== CAPÍTULO 5: SEGURANÇA NA NUVEM ===\n\n5.1 Modelo de Responsabilidade Compartilhada\n • Provedor: segurança DA nuvem (hardware, infraestrutura)\n • Cliente: segurança NA nuvem (dados, acesso, configurações)\n\n5.2 Boas Práticas\n • Princípio do menor priv"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::12",
+    "source": "computacao_em_nuvem.txt",
+    "text": "vem (dados, acesso, configurações)\n\n5.2 Boas Práticas\n • Princípio do menor privilégio (IAM)\n • Criptografia em repouso e em trânsito\n • MFA para contas administrativas\n • Monitoramento e alertas (CloudWatch, Azure Monitor)\n • Backup e disaster recovery\n • VPC com sub-redes privadas e públicas\n\n=== CAPÍTULO 6: CUSTOS E OTIMIZAÇÃO ===\n\n6.1 Modelos de Preço\n • On-demand: paga pelo uso sem compromisso\n • Reserved Instances: desconto de até 72% com compromisso de 1-3 anos\n • Spot Instances: usa capa"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::13",
+    "source": "computacao_em_nuvem.txt",
+    "text": "ces: desconto de até 72% com compromisso de 1-3 anos\n • Spot Instances: usa capacidade ociosa, até 90% mais barato\n • Savings Plans: compromisso de gasto mínimo\n\n6.2 Boas Práticas de Custo\n • Right-sizing: escolher o tipo de instância adequado\n • Auto-scaling: escalar apenas quando necessário\n • Monitorar e alertar sobre gastos\n • Apagar recursos não utilizados (dev/test)\n • Usar camadas de armazenamento adequadas (S3 Intelligent-Tiering)"
+  },
+  {
+    "chunk_id": "computacao_em_nuvem.txt::14",
+    "source": "computacao_em_nuvem.txt",
+    "text": "3 Intelligent-Tiering)"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::0",
+    "source": "desenvolvimento_web.txt",
+    "text": "DESENVOLVIMENTO WEB\nDisciplina: Desenvolvimento Web — Tecnologia da Informação\n\n=== CAPÍTULO 1: HTML ===\n\n1.1 Estrutura Básica\nHTML (HyperText Markup Language) é a linguagem de marcação que define a estrutura do conteúdo web.\n\n```html\n<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n <title>Minha Página</title>\n <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n <header>\n <nav>\n <ul>\n <li><a href=\"/\">"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::1",
+    "source": "desenvolvimento_web.txt",
+    "text": "sheet\" href=\"style.css\">\n</head>\n<body>\n <header>\n <nav>\n <ul>\n <li><a href=\"/\">Home</a></li>\n <li><a href=\"/sobre\">Sobre</a></li>\n </ul>\n </nav>\n </header>\n <main>\n <h1>Título Principal</h1>\n <p>Parágrafo de texto.</p>\n </main>\n <footer>Rodapé</footer>\n <script src=\"app.js\"></script>\n</body>\n</html>\n```\n\n1.2 Elementos Semânticos HTML5\n • header, nav, main, section, article, aside, footer\n • figure, figcaption, time, mark, details, summary\n\n1.3 Formulários\n```html\n<form action=\"/enviar\" method=\""
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::2",
+    "source": "desenvolvimento_web.txt",
+    "text": "mark, details, summary\n\n1.3 Formulários\n```html\n<form action=\"/enviar\" method=\"POST\">\n <label for=\"nome\">Nome:</label>\n <input type=\"text\" id=\"nome\" name=\"nome\" required>\n\n <label for=\"email\">E-mail:</label>\n <input type=\"email\" id=\"email\" name=\"email\">\n\n <select name=\"curso\">\n <option value=\"ti\">Tecnologia da Informação</option>\n <option value=\"ads\">ADS</option>\n </select>\n\n <button type=\"submit\">Enviar</button>\n</form>\n```\n\n=== CAPÍTULO 2: CSS ===\n\n2.1 Seletores e Especificidade\n```css\n/* Sel"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::3",
+    "source": "desenvolvimento_web.txt",
+    "text": "form>\n```\n\n=== CAPÍTULO 2: CSS ===\n\n2.1 Seletores e Especificidade\n```css\n/* Seletor de elemento */\np { color: black; }\n\n/* Seletor de classe */\n.destaque { color: blue; }\n\n/* Seletor de ID */\n#cabecalho { background: gray; }\n\n/* Pseudo-classe */\na:hover { text-decoration: underline; }\n\n/* Combinadores */\ndiv > p { } /* filho direto */\ndiv p { } /* descendente */\nh1 + p { } /* irmão adjacente */\n```\n\nEspecificidade (maior vence): ID > Class > Element\n\n2.2 Box Model\nTodo elemento HTML é uma caixa"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::4",
+    "source": "desenvolvimento_web.txt",
+    "text": "maior vence): ID > Class > Element\n\n2.2 Box Model\nTodo elemento HTML é uma caixa:\n • content: conteúdo\n • padding: espaço interno\n • border: borda\n • margin: espaço externo\n\n```css\nbox-sizing: border-box; /* width inclui padding e border */\n```\n\n2.3 Flexbox\n```css\n.container {\n display: flex;\n flex-direction: row; /* row | column */\n justify-content: center; /* alinha no eixo principal */\n align-items: center; /* alinha no eixo cruzado */\n flex-wrap: wrap;\n gap: 16px;\n}\n\n.item {\n flex: 1; /* gro"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::5",
+    "source": "desenvolvimento_web.txt",
+    "text": "nha no eixo cruzado */\n flex-wrap: wrap;\n gap: 16px;\n}\n\n.item {\n flex: 1; /* grow | shrink | basis */\n}\n```\n\n2.4 CSS Grid\n```css\n.grid {\n display: grid;\n grid-template-columns: repeat(3, 1fr);\n grid-template-rows: auto;\n gap: 20px;\n}\n\n.item-destaque {\n grid-column: span 2; /* ocupa 2 colunas */\n}\n```\n\n2.5 Responsividade e Media Queries\n```css\n/* Mobile first */\n.container { width: 100%; }\n\n@media (min-width: 768px) {\n .container { width: 750px; }\n}\n\n@media (min-width: 1200px) {\n .container { wid"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::6",
+    "source": "desenvolvimento_web.txt",
+    "text": ".container { width: 750px; }\n}\n\n@media (min-width: 1200px) {\n .container { width: 1140px; }\n}\n```\n\n=== CAPÍTULO 3: JAVASCRIPT ===\n\n3.1 Fundamentos\n```javascript\n// Variáveis\nconst nome = \"João\"; // imutável\nlet idade = 20; // mutável\nvar antigo = true; // escopo de função (evitar)\n\n// Funções\nfunction somar(a, b) { return a + b; }\nconst multiplicar = (a, b) => a * b; // arrow function\n\n// Arrays\nconst frutas = [\"maçã\", \"banana\", \"laranja\"];\nfrutas.map(f => f.toUpperCase());\nfrutas.filter(f =>"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::7",
+    "source": "desenvolvimento_web.txt",
+    "text": "çã\", \"banana\", \"laranja\"];\nfrutas.map(f => f.toUpperCase());\nfrutas.filter(f => f.length > 5);\nfrutas.reduce((acc, f) => acc + f, \"\");\n\n// Objetos\nconst aluno = {\n nome: \"Ana\",\n nota: 9.5,\n aprovado() { return this.nota >= 6; }\n};\n```\n\n3.2 Manipulação do DOM\n```javascript\n// Selecionar elementos\nconst btn = document.getElementById(\"meuBtn\");\nconst itens = document.querySelectorAll(\".item\");\n\n// Modificar\nbtn.textContent = \"Clique aqui\";\nbtn.style.color = \"red\";\nbtn.classList.add(\"ativo\");\n\n// Ev"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::8",
+    "source": "desenvolvimento_web.txt",
+    "text": "ent = \"Clique aqui\";\nbtn.style.color = \"red\";\nbtn.classList.add(\"ativo\");\n\n// Eventos\nbtn.addEventListener(\"click\", (event) => {\n console.log(\"Clicado!\", event.target);\n});\n```\n\n3.3 Promises e Async/Await\n```javascript\n// Fetch API — requisição HTTP\nasync function buscarDados(url) {\n try {\n const response = await fetch(url);\n if (!response.ok) throw new Error(\"Erro HTTP\");\n const dados = await response.json();\n return dados;\n } catch (erro) {\n console.error(\"Falha:\", erro);\n }\n}\n\n// Uso\nbuscarDa"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::9",
+    "source": "desenvolvimento_web.txt",
+    "text": "n dados;\n } catch (erro) {\n console.error(\"Falha:\", erro);\n }\n}\n\n// Uso\nbuscarDados(\"https://api.exemplo.com/alunos\")\n .then(alunos => console.log(alunos));\n```\n\n=== CAPÍTULO 4: REACT ===\n\n4.1 Conceitos Fundamentais\nReact é uma biblioteca JavaScript para construção de interfaces de usuário baseada em componentes.\n\n```jsx\n// Componente funcional\nfunction Saudacao({ nome, idade }) {\n return (\n <div className=\"card\">\n <h2>Olá, {nome}!</h2>\n <p>Você tem {idade} anos.</p>\n </div>\n );\n}\n\n// Uso\n<Sauda"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::10",
+    "source": "desenvolvimento_web.txt",
+    "text": "h2>Olá, {nome}!</h2>\n <p>Você tem {idade} anos.</p>\n </div>\n );\n}\n\n// Uso\n<Saudacao nome=\"Maria\" idade={20} />\n```\n\n4.2 Hooks\n```jsx\nimport { useState, useEffect } from 'react';\n\nfunction Contador() {\n const [count, setCount] = useState(0); // estado\n\n useEffect(() => {\n document.title = `Contagem: ${count}`;\n }, [count]); // executa quando count muda\n\n return (\n <button onClick={() => setCount(count + 1)}>\n Cliques: {count}\n </button>\n );\n}\n```\n\n=== CAPÍTULO 5: BACK-END COM NODE.JS/PYTHON ==="
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::11",
+    "source": "desenvolvimento_web.txt",
+    "text": "{count}\n </button>\n );\n}\n```\n\n=== CAPÍTULO 5: BACK-END COM NODE.JS/PYTHON ===\n\n5.1 API REST com Express (Node.js)\n```javascript\nconst express = require('express');\nconst app = express();\napp.use(express.json());\n\napp.get('/alunos', (req, res) => {\n res.json({ alunos: [] });\n});\n\napp.post('/alunos', (req, res) => {\n const { nome, email } = req.body;\n res.status(201).json({ id: 1, nome, email });\n});\n\napp.listen(3000);\n```\n\n5.2 API REST com Flask (Python)\n```python\nfrom flask import Flask, reques"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::12",
+    "source": "desenvolvimento_web.txt",
+    "text": ";\n```\n\n5.2 API REST com Flask (Python)\n```python\nfrom flask import Flask, request, jsonify\napp = Flask(__name__)\n\n@app.route('/alunos', methods=['GET'])\ndef listar_alunos():\n return jsonify({\"alunos\": []})\n\n@app.route('/alunos', methods=['POST'])\ndef criar_aluno():\n dados = request.get_json()\n return jsonify(dados), 201\n\nif __name__ == '__main__':\n app.run(debug=True)\n```\n\n=== CAPÍTULO 6: DEPLOY E INFRAESTRUTURA ===\n\n6.1 Docker\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.t"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::13",
+    "source": "desenvolvimento_web.txt",
+    "text": "6.1 Docker\n```dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\n```\n\n6.2 Plataformas de Deploy\n • Vercel/Netlify: front-end estático e serverless\n • Heroku/Railway: aplicações back-end simples\n • AWS/GCP/Azure: soluções empresariais completas\n • GitHub Pages: sites estáticos gratuitos\n\n6.3 CI/CD\nIntegração e entrega contínua automatiza testes e deploy.\nGitHub Actions, GitLab CI, Jenkins são fer"
+  },
+  {
+    "chunk_id": "desenvolvimento_web.txt::14",
+    "source": "desenvolvimento_web.txt",
+    "text": "contínua automatiza testes e deploy.\nGitHub Actions, GitLab CI, Jenkins são ferramentas populares."
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::0",
+    "source": "engenharia_de_software.txt",
+    "text": "ENGENHARIA DE SOFTWARE\nDisciplina: Engenharia de Software — Tecnologia da Informação\n\n=== CAPÍTULO 1: PROCESSOS DE SOFTWARE ===\n\n1.1 Modelos de Processo\n\nModelo Cascata (Waterfall):\nFases sequenciais: Requisitos → Design → Implementação → Testes → Manutenção.\nVantagem: documentação clara. Desvantagem: inflexível a mudanças.\n\nModelo Incremental:\nO sistema é desenvolvido em incrementos, cada um adicionando funcionalidade.\nPermite entregas parciais e feedback antecipado.\n\nModelo Espiral:\nCombina pr"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::1",
+    "source": "engenharia_de_software.txt",
+    "text": "de.\nPermite entregas parciais e feedback antecipado.\n\nModelo Espiral:\nCombina prototipagem e cascata com ênfase em análise de risco em cada ciclo.\n\n1.2 Metodologias Ágeis\nBaseadas no Manifesto Ágil (2001), valorizam:\n • Indivíduos e interações > processos e ferramentas\n • Software funcionando > documentação abrangente\n • Colaboração com o cliente > negociação de contratos\n • Responder a mudanças > seguir um plano\n\nScrum:\n • Sprint: ciclo de 1-4 semanas\n • Product Backlog: lista priorizada de fun"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::2",
+    "source": "engenharia_de_software.txt",
+    "text": "rum:\n • Sprint: ciclo de 1-4 semanas\n • Product Backlog: lista priorizada de funcionalidades\n • Sprint Backlog: tarefas do sprint atual\n • Daily Scrum: reunião diária de 15 minutos\n • Papéis: Product Owner, Scrum Master, Dev Team\n • Cerimônias: Planning, Review, Retrospective\n\nKanban:\n • Visualização do fluxo de trabalho em colunas (To Do, Doing, Done)\n • Limite de WIP (Work In Progress)\n • Foco em fluxo contínuo\n\n=== CAPÍTULO 2: PADRÕES DE PROJETO (DESIGN PATTERNS) ===\n\n2.1 Padrões Criacionais"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::3",
+    "source": "engenharia_de_software.txt",
+    "text": "= CAPÍTULO 2: PADRÕES DE PROJETO (DESIGN PATTERNS) ===\n\n2.1 Padrões Criacionais\n\nSingleton:\nGarante que uma classe tenha apenas uma instância e fornece ponto de acesso global.\n```python\nclass Singleton:\n _instance = None\n def __new__(cls):\n if cls._instance is None:\n cls._instance = super().__new__(cls)\n return cls._instance\n```\n\nFactory Method:\nDefine interface para criar objetos, deixando subclasses decidirem qual classe instanciar.\n\nBuilder:\nSepara a construção de um objeto complexo de sua re"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::4",
+    "source": "engenharia_de_software.txt",
+    "text": "classe instanciar.\n\nBuilder:\nSepara a construção de um objeto complexo de sua representação.\n\n2.2 Padrões Estruturais\n\nAdapter:\nConverte a interface de uma classe em outra esperada pelo cliente. Permite compatibilidade entre interfaces incompatíveis.\n\nDecorator:\nAdiciona responsabilidades a um objeto dinamicamente, sem alterar sua classe.\n\nFacade:\nFornece interface simplificada para um subsistema complexo.\n\n2.3 Padrões Comportamentais\n\nObserver:\nDefine dependência um-para-muitos: quando um objet"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::5",
+    "source": "engenharia_de_software.txt",
+    "text": "es Comportamentais\n\nObserver:\nDefine dependência um-para-muitos: quando um objeto muda, seus dependentes são notificados automaticamente.\nUsado em: eventos de UI, pub/sub, MVC (Model notifica View).\n\nStrategy:\nDefine família de algoritmos, encapsula cada um e os torna intercambiáveis.\n```python\nclass Ordenador:\n def __init__(self, strategy):\n self.strategy = strategy\n def ordenar(self, lista):\n return self.strategy.ordenar(lista)\n```\n\nCommand:\nEncapsula uma solicitação como objeto, permitindo pa"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::6",
+    "source": "engenharia_de_software.txt",
+    "text": "rdenar(lista)\n```\n\nCommand:\nEncapsula uma solicitação como objeto, permitindo parametrizar clientes com diferentes solicitações, filas e log de operações.\n\n=== CAPÍTULO 3: PRINCÍPIOS SOLID ===\n\nS — Single Responsibility Principle:\nUma classe deve ter apenas um motivo para mudar. Cada classe tem uma única responsabilidade.\n\nO — Open/Closed Principle:\nSoftware deve ser aberto para extensão mas fechado para modificação. Use herança e interfaces.\n\nL — Liskov Substitution Principle:\nSubtipos devem se"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::7",
+    "source": "engenharia_de_software.txt",
+    "text": "Use herança e interfaces.\n\nL — Liskov Substitution Principle:\nSubtipos devem ser substituíveis por seus tipos base sem alterar a corretude do programa.\n\nI — Interface Segregation Principle:\nClientes não devem ser forçados a depender de interfaces que não usam. Prefira interfaces pequenas e específicas.\n\nD — Dependency Inversion Principle:\nMódulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de abstrações.\n\n=== CAPÍTULO 4: TESTES DE SOFTWARE ===\n\n4.1 Tipos de"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::8",
+    "source": "engenharia_de_software.txt",
+    "text": "m depender de abstrações.\n\n=== CAPÍTULO 4: TESTES DE SOFTWARE ===\n\n4.1 Tipos de Testes\n\nTeste Unitário:\nTesta unidades individuais (funções, métodos) de forma isolada.\nFerramentas: pytest (Python), JUnit (Java), Jest (JavaScript).\n\nTeste de Integração:\nTesta a interação entre módulos ou componentes.\n\nTeste de Sistema:\nTesta o sistema completo contra os requisitos.\n\nTeste de Aceitação:\nValida se o sistema atende às necessidades do usuário (UAT).\n\n4.2 TDD (Test-Driven Development)\nCiclo Red-Green-"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::9",
+    "source": "engenharia_de_software.txt",
+    "text": "cessidades do usuário (UAT).\n\n4.2 TDD (Test-Driven Development)\nCiclo Red-Green-Refactor:\n 1. Red: escreva um teste que falha\n 2. Green: escreva o mínimo de código para passar\n 3. Refactor: melhore o código mantendo os testes passando\n\n4.3 Cobertura de Código\nMede qual porcentagem do código é executada pelos testes.\nTipos: cobertura de linhas, branches, funções, condições.\nMeta comum: ≥ 80% de cobertura.\n\n=== CAPÍTULO 5: CONTROLE DE VERSÃO ===\n\n5.1 Git — Conceitos Fundamentais\n • Repository: arm"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::10",
+    "source": "engenharia_de_software.txt",
+    "text": "O 5: CONTROLE DE VERSÃO ===\n\n5.1 Git — Conceitos Fundamentais\n • Repository: armazena histórico completo do projeto\n • Commit: snapshot do estado do projeto\n • Branch: linha independente de desenvolvimento\n • Merge: integra mudanças de uma branch em outra\n • Pull Request/Merge Request: proposta de integração de código\n\n5.2 Fluxos de Trabalho\n\nGit Flow:\n • main: código de produção\n • develop: integração de features\n • feature/*: novas funcionalidades\n • release/*: preparação para release\n • hotfi"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::11",
+    "source": "engenharia_de_software.txt",
+    "text": "feature/*: novas funcionalidades\n • release/*: preparação para release\n • hotfix/*: correções urgentes em produção\n\n5.3 Comandos Essenciais\n```bash\ngit init # inicializa repositório\ngit clone <url> # clona repositório remoto\ngit add . # adiciona arquivos ao staging\ngit commit -m \"msg\" # cria commit\ngit push origin main # envia para remoto\ngit pull # atualiza do remoto\ngit branch feature # cria branch\ngit checkout feature # muda para branch\ngit merge feature # integra branch\n```\n\n=== CAPÍTULO 6:"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::12",
+    "source": "engenharia_de_software.txt",
+    "text": "ature # muda para branch\ngit merge feature # integra branch\n```\n\n=== CAPÍTULO 6: ARQUITETURA DE SOFTWARE ===\n\n6.1 Arquitetura em Camadas (N-tier)\n • Apresentação: interface com usuário\n • Negócio: regras e lógica da aplicação\n • Dados: acesso e persistência\n\n6.2 Microsserviços\nSistema dividido em serviços independentes, cada um responsável por uma funcionalidade específica.\nVantagens: escalabilidade independente, tecnologias diferentes por serviço, deploy independente.\nDesvantagens: complexidade"
+  },
+  {
+    "chunk_id": "engenharia_de_software.txt::13",
+    "source": "engenharia_de_software.txt",
+    "text": "nologias diferentes por serviço, deploy independente.\nDesvantagens: complexidade de comunicação, monitoramento distribuído.\n\n6.3 API REST\nPrincípios REST:\n • Stateless: cada requisição contém toda informação necessária\n • Recursos identificados por URLs\n • Uso correto dos verbos HTTP (GET, POST, PUT, DELETE)\n • Respostas com código de status adequado (200, 201, 404, 500)"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::0",
+    "source": "estruturas_de_dados.txt",
+    "text": "ESTRUTURAS DE DADOS E ALGORITMOS\nDisciplina: Estruturas de Dados — Tecnologia da Informação\n\n=== CAPÍTULO 1: ARRAYS E LISTAS ===\n\n1.1 Arrays\nUm array é uma estrutura de dados linear que armazena elementos do mesmo tipo em posições contíguas de memória. O acesso a qualquer elemento é feito em tempo constante O(1) através do índice. A desvantagem é o tamanho fixo definido na criação.\n\nOperações básicas:\n • Acesso por índice: O(1)\n • Busca linear: O(n)\n • Inserção no final: O(1) amortizado\n • Inser"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::1",
+    "source": "estruturas_de_dados.txt",
+    "text": "ndice: O(1)\n • Busca linear: O(n)\n • Inserção no final: O(1) amortizado\n • Inserção no meio: O(n) — requer deslocamento de elementos\n • Remoção: O(n)\n\n1.2 Listas Encadeadas\nUma lista encadeada é composta por nós, onde cada nó contém um dado e um ponteiro para o próximo nó. Não exige memória contígua, permitindo inserção e remoção eficientes no início.\n\nTipos:\n • Lista simplesmente encadeada: cada nó aponta para o próximo\n • Lista duplamente encadeada: cada nó aponta para o próximo e o anterior"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::2",
+    "source": "estruturas_de_dados.txt",
+    "text": "ximo\n • Lista duplamente encadeada: cada nó aponta para o próximo e o anterior\n • Lista circular: o último nó aponta para o primeiro\n\nComplexidade:\n • Acesso: O(n)\n • Inserção no início: O(1)\n • Inserção no final (com ponteiro tail): O(1)\n • Busca: O(n)\n\n=== CAPÍTULO 2: PILHAS E FILAS ===\n\n2.1 Pilha (Stack)\nA pilha segue o princípio LIFO (Last In, First Out) — o último elemento inserido é o primeiro a ser removido. Operações principais: push (inserir) e pop (remover).\n\nAplicações:\n • Avaliação d"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::3",
+    "source": "estruturas_de_dados.txt",
+    "text": "perações principais: push (inserir) e pop (remover).\n\nAplicações:\n • Avaliação de expressões matemáticas\n • Verificação de parênteses balanceados\n • Histórico de navegação (botão voltar)\n • Chamadas recursivas (call stack)\n\n2.2 Fila (Queue)\nA fila segue o princípio FIFO (First In, First Out) — o primeiro elemento inserido é o primeiro a ser removido. Operações: enqueue (inserir no final) e dequeue (remover do início).\n\nVariações:\n • Fila de prioridade (Priority Queue): elementos com maior priori"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::4",
+    "source": "estruturas_de_dados.txt",
+    "text": ".\n\nVariações:\n • Fila de prioridade (Priority Queue): elementos com maior prioridade saem primeiro\n • Deque (Double-ended Queue): inserção e remoção em ambas as extremidades\n\n=== CAPÍTULO 3: ÁRVORES ===\n\n3.1 Árvore Binária\nUma árvore binária é uma estrutura hierárquica onde cada nó tem no máximo dois filhos (esquerdo e direito). O nó do topo é chamado de raiz. Nós sem filhos são chamados de folhas.\n\nTipos de percurso:\n • Pré-ordem (Pre-order): raiz → esquerda → direita\n • Em-ordem (In-order): es"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::5",
+    "source": "estruturas_de_dados.txt",
+    "text": ":\n • Pré-ordem (Pre-order): raiz → esquerda → direita\n • Em-ordem (In-order): esquerda → raiz → direita (retorna ordenado em BST)\n • Pós-ordem (Post-order): esquerda → direita → raiz\n\n3.2 Árvore Binária de Busca (BST)\nNa BST, para cada nó: todos os valores à esquerda são menores e todos à direita são maiores. Isso permite busca eficiente em O(log n) no caso médio.\n\nProblema: a árvore pode ficar desbalanceada (degenerada), tornando operações O(n).\n\n3.3 Árvores Balanceadas\n • AVL: mantém diferença"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::6",
+    "source": "estruturas_de_dados.txt",
+    "text": "ada), tornando operações O(n).\n\n3.3 Árvores Balanceadas\n • AVL: mantém diferença de altura entre subárvores ≤ 1 através de rotações\n • Árvore Rubro-Negra: usada em implementações de mapas e conjuntos (std::map em C++)\n • B-Tree: usada em sistemas de banco de dados e sistemas de arquivos\n\n=== CAPÍTULO 4: TABELAS HASH ===\n\n4.1 Conceito\nUma tabela hash mapeia chaves para valores usando uma função hash que converte a chave em um índice do array. Permite acesso em O(1) no caso médio.\n\nFunção hash ide"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::7",
+    "source": "estruturas_de_dados.txt",
+    "text": "ve em um índice do array. Permite acesso em O(1) no caso médio.\n\nFunção hash ideal:\n • Distribuição uniforme das chaves\n • Computação rápida\n • Minimização de colisões\n\n4.2 Tratamento de Colisões\n • Encadeamento (Chaining): cada posição armazena uma lista encadeada\n • Endereçamento aberto (Open Addressing): busca a próxima posição livre\n - Linear probing: posição + 1, +2, +3...\n - Quadratic probing: posição + 1², +2², +3²...\n - Double hashing: usa segunda função hash\n\n4.3 Fator de Carga\nO fator"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::8",
+    "source": "estruturas_de_dados.txt",
+    "text": ", +3²...\n - Double hashing: usa segunda função hash\n\n4.3 Fator de Carga\nO fator de carga λ = n/m (n = elementos, m = tamanho da tabela). Quando λ > 0.75, a tabela é redimensionada (rehashing) para manter performance.\n\n=== CAPÍTULO 5: ALGORITMOS DE ORDENAÇÃO ===\n\n5.1 Bubble Sort\nCompara pares adjacentes e troca se necessário, repetindo até não haver trocas.\nComplexidade: O(n²) — ineficiente para grandes entradas.\n\n5.2 Merge Sort\nDivide o array recursivamente ao meio, ordena cada metade e faz merg"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::9",
+    "source": "estruturas_de_dados.txt",
+    "text": "Merge Sort\nDivide o array recursivamente ao meio, ordena cada metade e faz merge.\nComplexidade: O(n log n) — eficiente e estável. Usa memória extra O(n).\n\n5.3 Quick Sort\nEscolhe um pivô, particiona o array (menores à esquerda, maiores à direita) e aplica recursivamente.\nComplexidade: O(n log n) médio, O(n²) pior caso. In-place e muito rápido na prática.\n\n5.4 Heap Sort\nConstrói um heap máximo e extrai o maior elemento repetidamente.\nComplexidade: O(n log n) — in-place mas não estável.\n\n=== CAPÍT"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::10",
+    "source": "estruturas_de_dados.txt",
+    "text": "o repetidamente.\nComplexidade: O(n log n) — in-place mas não estável.\n\n=== CAPÍTULO 6: GRAFOS ===\n\n6.1 Definição\nUm grafo G = (V, E) é composto por vértices (V) e arestas (E). Pode ser:\n • Dirigido (dígrafo): arestas têm direção\n • Não dirigido: arestas são bidirecionais\n • Ponderado: arestas têm peso\n\n6.2 Representações\n • Matriz de adjacência: O(V²) espaço, O(1) para verificar aresta\n • Lista de adjacência: O(V+E) espaço, eficiente para grafos esparsos\n\n6.3 Algoritmos de Busca\n • BFS (Busca em"
+  },
+  {
+    "chunk_id": "estruturas_de_dados.txt::11",
+    "source": "estruturas_de_dados.txt",
+    "text": "espaço, eficiente para grafos esparsos\n\n6.3 Algoritmos de Busca\n • BFS (Busca em Largura): usa fila, encontra caminho mais curto em grafos não ponderados\n • DFS (Busca em Profundidade): usa pilha/recursão, útil para detectar ciclos\n\n6.4 Caminho Mínimo\n • Dijkstra: grafos ponderados sem arestas negativas, O((V+E) log V)\n • Bellman-Ford: suporta arestas negativas, O(VE)\n • Floyd-Warshall: todos os pares, O(V³)"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::0",
+    "source": "introducao_ia.txt",
+    "text": "INTRODUÇÃO À INTELIGÊNCIA ARTIFICIAL\nDisciplina: Inteligência Artificial — Prof. Dr. João Silva\n\n=== CAPÍTULO 1: FUNDAMENTOS ===\n\n1.1 O que é Inteligência Artificial?\nInteligência Artificial (IA) é o campo da ciência da computação dedicado ao desenvolvimento de\nsistemas capazes de realizar tarefas que normalmente requerem inteligência humana. Isso inclui\nraciocínio, aprendizagem, percepção, tomada de decisão e compreensão de linguagem natural.\n\n1.2 Aprendizado de Máquina (Machine Learning)\nMachi"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::1",
+    "source": "introducao_ia.txt",
+    "text": "ensão de linguagem natural.\n\n1.2 Aprendizado de Máquina (Machine Learning)\nMachine Learning é um subcampo da IA que permite que sistemas aprendam automaticamente a partir\nde dados, melhorando sua performance sem serem explicitamente programados para cada tarefa.\n\nOs principais paradigmas de aprendizado são:\n • Aprendizado Supervisionado: O modelo aprende a partir de pares (entrada, saída) rotulados.\n Exemplos: regressão linear, regressão logística, SVM, redes neurais.\n • Aprendizado Não Supervis"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::2",
+    "source": "introducao_ia.txt",
+    "text": "são linear, regressão logística, SVM, redes neurais.\n • Aprendizado Não Supervisionado: O modelo encontra padrões em dados sem rótulos.\n Exemplos: K-means, DBSCAN, autoencoders, PCA.\n • Aprendizado por Reforço: O agente aprende interagindo com o ambiente e recebendo recompensas.\n Exemplos: Q-Learning, Deep Q-Network (DQN), PPO.\n\n=== CAPÍTULO 2: REDES NEURAIS ===\n\n2.1 Perceptron\nO Perceptron é o modelo mais básico de neurônio artificial, proposto por Frank Rosenblatt em 1958.\nEle recebe entradas"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::3",
+    "source": "introducao_ia.txt",
+    "text": "neurônio artificial, proposto por Frank Rosenblatt em 1958.\nEle recebe entradas numéricas, aplica pesos, soma os valores e passa por uma função de ativação\npara gerar a saída. Um único perceptron só consegue classificar dados linearmente separáveis.\n\n2.2 Redes Neurais Profundas (Deep Learning)\nRedes Neurais Profundas (Deep Neural Networks) são compostas por múltiplas camadas ocultas entre\na entrada e a saída. Cada camada aprende representações progressivamente mais abstratas dos dados.\nA função"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::4",
+    "source": "introducao_ia.txt",
+    "text": "mada aprende representações progressivamente mais abstratas dos dados.\nA função de ativação ReLU (Rectified Linear Unit) é a mais utilizada nas camadas ocultas por\nevitar o problema de gradientes que desaparecem.\n\n2.3 Retropropagação (Backpropagation)\nO algoritmo de backpropagation calcula o gradiente da função de perda em relação a cada peso da\nrede, usando a regra da cadeia do cálculo diferencial. Esses gradientes são usados pelo otimizador\n(ex: SGD, Adam) para ajustar os pesos na direção que"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::5",
+    "source": "introducao_ia.txt",
+    "text": "são usados pelo otimizador\n(ex: SGD, Adam) para ajustar os pesos na direção que minimiza o erro.\n\n2.4 Redes Neurais Convolucionais (CNN)\nCNNs são especializadas para processamento de imagens. Utilizam operações de convolução para\nextrair características locais (bordas, texturas, formas) de forma hierárquica. Os componentes\nprincipais são: camadas convolucionais, funções de ativação ReLU e camadas de pooling.\n\n=== CAPÍTULO 3: REGRESSÃO LOGÍSTICA ===\n\n3.1 Definição\nA Regressão Logística é um algor"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::6",
+    "source": "introducao_ia.txt",
+    "text": "ÍTULO 3: REGRESSÃO LOGÍSTICA ===\n\n3.1 Definição\nA Regressão Logística é um algoritmo de classificação binária (ou multiclasse com extensões).\nApesar do nome, é um classificador, não um regressor. Ela modela a probabilidade de uma amostra\npertencer a uma classe usando a função sigmoide (logística):\n\n σ(z) = 1 / (1 + e^(-z))\n\nonde z = w·x + b (produto interno dos pesos pelo vetor de entrada, mais o bias).\n\n3.2 Treinamento\nO modelo é treinado minimizando a função de perda de entropia cruzada binári"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::7",
+    "source": "introducao_ia.txt",
+    "text": "nto\nO modelo é treinado minimizando a função de perda de entropia cruzada binária (Binary Cross-Entropy):\n\n L = -[y·log(ŷ) + (1-y)·log(1-ŷ)]\n\nOs pesos são atualizados via gradiente descendente. A Regressão Logística é eficiente, interpretável\ne serve de base para redes neurais mais complexas.\n\n3.3 Comparação com Regressão Linear\n • Regressão Linear: saída contínua, minimiza MSE (erro quadrático médio)\n • Regressão Logística: saída probabilística (0 a 1), minimiza entropia cruzada\n\n=== CAPÍTULO 4"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::8",
+    "source": "introducao_ia.txt",
+    "text": "gística: saída probabilística (0 a 1), minimiza entropia cruzada\n\n=== CAPÍTULO 4: PROCESSAMENTO DE LINGUAGEM NATURAL (PLN) ===\n\n4.1 Representação de Texto\nTextos precisam ser convertidos em vetores numéricos para serem processados por modelos de ML.\nTécnicas comuns:\n • Bag of Words (BoW): conta a frequência de cada palavra, ignorando ordem.\n • TF-IDF: pondera palavras pela frequência no documento e raridade no corpus.\n • Word Embeddings (Word2Vec, GloVe): representações densas que capturam signi"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::9",
+    "source": "introducao_ia.txt",
+    "text": ".\n • Word Embeddings (Word2Vec, GloVe): representações densas que capturam significado semântico.\n • Transformers (BERT, GPT): representações contextuais de alta qualidade.\n\n4.2 Modelo Transformer\nO Transformer, introduzido em \"Attention is All You Need\" (Vaswani et al., 2017), revolucionou o PLN.\nO mecanismo de atenção (self-attention) permite que o modelo relacione qualquer par de tokens\nindependentemente da distância no texto, capturando dependências de longo alcance com eficiência.\n\nRAG (Ret"
+  },
+  {
+    "chunk_id": "introducao_ia.txt::10",
+    "source": "introducao_ia.txt",
+    "text": "cia no texto, capturando dependências de longo alcance com eficiência.\n\nRAG (Retrieval-Augmented Generation) é uma técnica que combina busca de informações relevantes\nem uma base de dados externa com a capacidade generativa de LLMs, permitindo respostas mais\nprecisas e fundamentadas em fatos verificáveis."
+  },
+  {
+    "chunk_id": "machine_learning.txt::0",
+    "source": "machine_learning.txt",
+    "text": "MACHINE LEARNING E CIÊNCIA DE DADOS\nDisciplina: Machine Learning — Tecnologia da Informação\n\n=== CAPÍTULO 1: FUNDAMENTOS DE ML ===\n\n1.1 O que é Machine Learning?\nMachine Learning é um subcampo da IA que permite que sistemas aprendam padrões a partir de dados e façam previsões ou decisões sem serem explicitamente programados para cada situação.\n\nPipeline típico de ML:\n 1. Coleta de dados\n 2. Exploração e análise (EDA)\n 3. Pré-processamento e feature engineering\n 4. Seleção e treinamento do modelo"
+  },
+  {
+    "chunk_id": "machine_learning.txt::1",
+    "source": "machine_learning.txt",
+    "text": "3. Pré-processamento e feature engineering\n 4. Seleção e treinamento do modelo\n 5. Avaliação e validação\n 6. Deploy e monitoramento\n\n1.2 Tipos de Aprendizado\n\nSupervisionado:\nO modelo aprende a partir de dados rotulados (pares entrada → saída).\n • Classificação: prever categoria (spam/não spam, diagnóstico)\n • Regressão: prever valor contínuo (preço de imóvel, temperatura)\n\nNão Supervisionado:\nO modelo encontra padrões em dados sem rótulos.\n • Clustering: agrupar dados similares (K-means, DBSC"
+  },
+  {
+    "chunk_id": "machine_learning.txt::2",
+    "source": "machine_learning.txt",
+    "text": "rões em dados sem rótulos.\n • Clustering: agrupar dados similares (K-means, DBSCAN)\n • Redução de dimensionalidade: PCA, t-SNE, UMAP\n • Detecção de anomalias\n\nPor Reforço:\nUm agente aprende interagindo com o ambiente, recebendo recompensas ou punições.\nAplicações: jogos (AlphaGo), robótica, veículos autônomos.\n\n=== CAPÍTULO 2: ALGORITMOS DE CLASSIFICAÇÃO ===\n\n2.1 Regressão Logística\nApesar do nome, é um classificador. Modela a probabilidade de uma amostra pertencer a uma classe usando a função s"
+  },
+  {
+    "chunk_id": "machine_learning.txt::3",
+    "source": "machine_learning.txt",
+    "text": ". Modela a probabilidade de uma amostra pertencer a uma classe usando a função sigmoide:\n\nσ(z) = 1 / (1 + e^(-z))\n\nonde z = w·x + b (combinação linear das features).\n\nTreinamento: minimiza a Cross-Entropy Loss via gradiente descendente.\nVantagens: interpretável, eficiente, baseline sólido.\nDesvantagens: assume linearidade na fronteira de decisão.\n\n2.2 K-Nearest Neighbors (KNN)\nClassifica uma amostra com base nas K amostras mais próximas no espaço de features.\n • K pequeno: modelo complexo, overf"
+  },
+  {
+    "chunk_id": "machine_learning.txt::4",
+    "source": "machine_learning.txt",
+    "text": "ostras mais próximas no espaço de features.\n • K pequeno: modelo complexo, overfitting\n • K grande: modelo simples, underfitting\n • Distância Euclidiana é a mais comum\n • Sensível à escala dos dados (normalizar antes)\n\n2.3 Árvores de Decisão\nDivide recursivamente os dados usando perguntas sobre features até atingir nós puros.\nCritérios de divisão: Gini Index, Entropia (Information Gain).\nVantagens: interpretável, lida com dados mistos.\nDesvantagens: propenso a overfitting.\n\n2.4 Random Forest\nEns"
+  },
+  {
+    "chunk_id": "machine_learning.txt::5",
+    "source": "machine_learning.txt",
+    "text": "a com dados mistos.\nDesvantagens: propenso a overfitting.\n\n2.4 Random Forest\nEnsemble de árvores de decisão treinadas com subconjuntos aleatórios de dados e features (bagging + feature randomness).\nReduz overfitting, mais robusto que uma única árvore.\nFeature importance: indica quais features mais contribuem.\n\n2.5 SVM (Support Vector Machine)\nEncontra o hiperplano que maximiza a margem entre as classes.\nKernel trick: projeta dados em espaço de maior dimensão (kernel RBF, polinomial).\nEficaz em a"
+  },
+  {
+    "chunk_id": "machine_learning.txt::6",
+    "source": "machine_learning.txt",
+    "text": "projeta dados em espaço de maior dimensão (kernel RBF, polinomial).\nEficaz em alta dimensionalidade, mas lento para grandes datasets.\n\n2.6 Gradient Boosting (XGBoost, LightGBM)\nEnsemble sequencial onde cada modelo corrige os erros do anterior.\nEstado da arte para dados tabulares em competições de ML.\nXGBoost: regularização L1/L2, tratamento de missing values.\n\n=== CAPÍTULO 3: REGRESSÃO ===\n\n3.1 Regressão Linear\nModela a relação linear entre variáveis independentes (X) e dependente (y):\ny = β₀ +"
+  },
+  {
+    "chunk_id": "machine_learning.txt::7",
+    "source": "machine_learning.txt",
+    "text": "la a relação linear entre variáveis independentes (X) e dependente (y):\ny = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ + ε\n\nCusto: MSE (Mean Squared Error) = (1/n) Σ(yᵢ - ŷᵢ)²\nEstimativa dos coeficientes: Mínimos Quadrados Ordinários (OLS) ou Gradiente Descendente.\n\nSuposições:\n • Linearidade\n • Independência dos erros\n • Homocedasticidade (variância constante dos erros)\n • Normalidade dos erros\n\n3.2 Regularização\nPenaliza coeficientes grandes para evitar overfitting.\n • Ridge (L2): penaliza a soma dos quadr"
+  },
+  {
+    "chunk_id": "machine_learning.txt::8",
+    "source": "machine_learning.txt",
+    "text": "ientes grandes para evitar overfitting.\n • Ridge (L2): penaliza a soma dos quadrados dos coeficientes\n • Lasso (L1): penaliza a soma dos valores absolutos; pode zerar coeficientes (seleção de features)\n • Elastic Net: combinação de L1 e L2\n\n=== CAPÍTULO 4: AVALIAÇÃO DE MODELOS ===\n\n4.1 Métricas de Classificação\n • Acurácia: (TP+TN) / total — enganosa em dados desbalanceados\n • Precisão: TP / (TP+FP) — dos previstos positivos, quantos são realmente\n • Recall: TP / (TP+FN) — dos positivos reais, q"
+  },
+  {
+    "chunk_id": "machine_learning.txt::9",
+    "source": "machine_learning.txt",
+    "text": "ositivos, quantos são realmente\n • Recall: TP / (TP+FN) — dos positivos reais, quantos foram detectados\n • F1-Score: média harmônica de precisão e recall\n • AUC-ROC: área sob a curva ROC, mede discriminação geral\n\nMatriz de Confusão:\n Previsto Positivo Previsto Negativo\nReal Positivo TP FN\nReal Negativo FP TN\n\n4.2 Métricas de Regressão\n • MAE (Mean Absolute Error): média dos erros absolutos\n • MSE (Mean Squared Error): média dos erros quadrados (penaliza outliers)\n • RMSE: raiz do MSE (mesma uni"
+  },
+  {
+    "chunk_id": "machine_learning.txt::10",
+    "source": "machine_learning.txt",
+    "text": "): média dos erros quadrados (penaliza outliers)\n • RMSE: raiz do MSE (mesma unidade da variável)\n • R² (coeficiente de determinação): proporção da variância explicada\n\n4.3 Validação Cruzada (Cross-Validation)\nDivide os dados em K folds; treina em K-1 e testa em 1, repetindo K vezes.\nK=5 ou K=10 são os mais comuns.\nEvita overfitting ao conjunto de validação.\n\n4.4 Overfitting e Underfitting\n • Underfitting: modelo muito simples, alto viés, mal desempenho em treino e teste\n • Overfitting: modelo m"
+  },
+  {
+    "chunk_id": "machine_learning.txt::11",
+    "source": "machine_learning.txt",
+    "text": "to simples, alto viés, mal desempenho em treino e teste\n • Overfitting: modelo muito complexo, memoriza treino, mal desempenho em teste\n • Bias-Variance Tradeoff: equilíbrio entre viés e variância\n\n=== CAPÍTULO 5: PRÉ-PROCESSAMENTO ===\n\n5.1 Tratamento de Dados Faltantes\n • Remoção: eliminar linhas/colunas com muitos faltantes\n • Imputação simples: média, mediana, moda\n • Imputação avançada: KNN imputer, MICE\n\n5.2 Normalização e Padronização\n • Min-Max Scaling: transforma para [0,1] → x' = (x-min"
+  },
+  {
+    "chunk_id": "machine_learning.txt::12",
+    "source": "machine_learning.txt",
+    "text": "malização e Padronização\n • Min-Max Scaling: transforma para [0,1] → x' = (x-min)/(max-min)\n • Z-score (Standardization): média=0, desvio=1 → x' = (x-μ)/σ\n\n5.3 Encoding de Variáveis Categóricas\n • Label Encoding: converte categorias em inteiros (usar com árvores)\n • One-Hot Encoding: cria coluna binária por categoria\n • Target Encoding: média da variável alvo por categoria\n\n5.4 Feature Engineering\nCriação de novas features a partir das existentes para melhorar o modelo.\n • Interações entre featu"
+  },
+  {
+    "chunk_id": "machine_learning.txt::13",
+    "source": "machine_learning.txt",
+    "text": "atures a partir das existentes para melhorar o modelo.\n • Interações entre features\n • Transformações (log, raiz quadrada)\n • Features temporais (dia da semana, mês, trimestre)\n\n=== CAPÍTULO 6: FERRAMENTAS PYTHON ===\n\n6.1 Bibliotecas Essenciais\n • NumPy: operações numéricas e arrays multidimensionais\n • Pandas: manipulação e análise de dados (DataFrames)\n • Matplotlib/Seaborn: visualização de dados\n • Scikit-learn: algoritmos de ML, pré-processamento, avaliação\n • XGBoost/LightGBM: gradient boos"
+  },
+  {
+    "chunk_id": "machine_learning.txt::14",
+    "source": "machine_learning.txt",
+    "text": "lgoritmos de ML, pré-processamento, avaliação\n • XGBoost/LightGBM: gradient boosting de alta performance\n • TensorFlow/PyTorch: deep learning\n\n6.2 Exemplo Completo com Scikit-learn\n```python\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import classification_report\n\n# Carregar dados\ndf = pd.read_csv('dados.csv')\nX = df.drop('target'"
+  },
+  {
+    "chunk_id": "machine_learning.txt::15",
+    "source": "machine_learning.txt",
+    "text": "tion_report\n\n# Carregar dados\ndf = pd.read_csv('dados.csv')\nX = df.drop('target', axis=1)\ny = df['target']\n\n# Dividir treino/teste\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# Normalizar\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\n\n# Treinar modelo\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\n\n# Avaliar\ny_pred = model.predict(X_test)\nprint(classification_report(y_test,"
+  },
+  {
+    "chunk_id": "machine_learning.txt::16",
+    "source": "machine_learning.txt",
+    "text": "n)\n\n# Avaliar\ny_pred = model.predict(X_test)\nprint(classification_report(y_test, y_pred))\n\n# Validação cruzada\nscores = cross_val_score(model, X_train, y_train, cv=5, scoring='f1')\nprint(f\"F1 médio: {scores.mean():.3f} ± {scores.std():.3f}\")\n```"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::0",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "PROGRAMAÇÃO ORIENTADA A OBJETOS\nDisciplina: Programação Orientada a Objetos — Tecnologia da Informação\n\n=== CAPÍTULO 1: FUNDAMENTOS ===\n\n1.1 O que é POO?\nA Programação Orientada a Objetos (POO) é um paradigma que organiza o software em objetos que combinam dados (atributos) e comportamentos (métodos). Surgiu para modelar o mundo real de forma mais natural e facilitar a manutenção de sistemas complexos.\n\nParadigmas comparados:\n • Procedural: foco em funções e procedimentos sequenciais\n • Funciona"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::1",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "mparados:\n • Procedural: foco em funções e procedimentos sequenciais\n • Funcional: foco em funções puras e imutabilidade\n • Orientado a objetos: foco em objetos e suas interações\n\n1.2 Classe e Objeto\n • Classe: molde/blueprint que define atributos e métodos\n • Objeto: instância de uma classe (entidade concreta)\n\n```python\nclass Aluno:\n def __init__(self, nome, matricula):\n self.nome = nome # atributo\n self.matricula = matricula # atributo\n self.notas = []\n\n def adicionar_nota(self, nota): # méto"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::2",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "= matricula # atributo\n self.notas = []\n\n def adicionar_nota(self, nota): # método\n self.notas.append(nota)\n\n def calcular_media(self): # método\n if not self.notas:\n return 0\n return sum(self.notas) / len(self.notas)\n\n# Criando objetos (instâncias)\naluno1 = Aluno(\"Maria\", \"2024001\")\naluno1.adicionar_nota(8.5)\naluno1.adicionar_nota(9.0)\nprint(aluno1.calcular_media()) # 8.75\n```\n\n=== CAPÍTULO 2: OS QUATRO PILARES DA POO ===\n\n2.1 Encapsulamento\nEncapsulamento é o princípio de ocultar os detalhes in"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::3",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "O ===\n\n2.1 Encapsulamento\nEncapsulamento é o princípio de ocultar os detalhes internos de um objeto, expondo apenas o necessário através de uma interface pública. Protege os dados de acesso e modificação indevidos.\n\n```python\nclass ContaBancaria:\n def __init__(self, titular, saldo_inicial=0):\n self.titular = titular\n self.__saldo = saldo_inicial # atributo privado (__)\n\n def depositar(self, valor):\n if valor > 0:\n self.__saldo += valor\n\n def sacar(self, valor):\n if 0 < valor <= self.__saldo:\n se"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::4",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "lf.__saldo += valor\n\n def sacar(self, valor):\n if 0 < valor <= self.__saldo:\n self.__saldo -= valor\n return True\n return False\n\n @property\n def saldo(self): # getter\n return self.__saldo\n```\n\n2.2 Herança\nHerança permite que uma classe (filha/subclasse) herde atributos e métodos de outra classe (pai/superclasse), promovendo reutilização de código.\n\n```python\nclass Animal:\n def __init__(self, nome):\n self.nome = nome\n\n def fazer_som(self):\n return \"...\"\n\nclass Cachorro(Animal): # Cachorro herda de"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::5",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "def fazer_som(self):\n return \"...\"\n\nclass Cachorro(Animal): # Cachorro herda de Animal\n def fazer_som(self): # sobrescreve o método\n return \"Au au!\"\n\nclass Gato(Animal):\n def fazer_som(self):\n return \"Miau!\"\n\ndog = Cachorro(\"Rex\")\nprint(dog.fazer_som()) # Au au!\nprint(dog.nome) # Rex (herdado)\n```\n\nTipos de herança:\n • Simples: uma classe pai\n • Múltipla: várias classes pai (Python suporta, Java não)\n • Multinível: cadeia de herança (A → B → C)\n\n2.3 Polimorfismo\nPolimorfismo permite que objetos"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::6",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "cadeia de herança (A → B → C)\n\n2.3 Polimorfismo\nPolimorfismo permite que objetos de classes diferentes respondam ao mesmo método de formas distintas. \"Muitas formas\" para a mesma interface.\n\n```python\nanimais = [Cachorro(\"Rex\"), Gato(\"Mimi\"), Cachorro(\"Bolt\")]\n\nfor animal in animais:\n print(f\"{animal.nome}: {animal.fazer_som()}\")\n# Rex: Au au!\n# Mimi: Miau!\n# Bolt: Au au!\n```\n\nTipos:\n • Sobrescrita (Override): subclasse redefine método da superclasse\n • Sobrecarga (Overload): mesmo nome, parâmet"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::7",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "sse redefine método da superclasse\n • Sobrecarga (Overload): mesmo nome, parâmetros diferentes (limitado em Python)\n • Duck Typing (Python): \"se anda como pato e grasna como pato, é um pato\"\n\n2.4 Abstração\nAbstração é o processo de identificar características essenciais de um objeto, ignorando detalhes irrelevantes para o contexto. Classes abstratas definem interfaces sem implementação completa.\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Forma(ABC): # classe abstrata\n @abstractmethod"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::8",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "mport ABC, abstractmethod\n\nclass Forma(ABC): # classe abstrata\n @abstractmethod\n def area(self): # método abstrato\n pass\n\n @abstractmethod\n def perimetro(self):\n pass\n\nclass Circulo(Forma):\n def __init__(self, raio):\n self.raio = raio\n\n def area(self):\n return 3.14159 * self.raio ** 2\n\n def perimetro(self):\n return 2 * 3.14159 * self.raio\n```\n\n=== CAPÍTULO 3: RELACIONAMENTOS ENTRE CLASSES ===\n\n3.1 Associação\nRelacionamento genérico entre classes. Um objeto usa outro.\n\n3.2 Agregação\nRelacionament"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::9",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "amento genérico entre classes. Um objeto usa outro.\n\n3.2 Agregação\nRelacionamento \"tem-um\" onde a parte pode existir independentemente do todo.\nEx: Departamento tem Professores (professor existe sem o departamento).\n\n3.3 Composição\nRelacionamento \"tem-um\" onde a parte não existe sem o todo.\nEx: Casa tem Cômodos (cômodo não existe sem a casa).\n\n3.4 Dependência\nUma classe usa outra temporariamente (como parâmetro de método).\n\n=== CAPÍTULO 4: INTERFACES E CLASSES ABSTRATAS ===\n\n4.1 Interface\nDefine"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::10",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "todo).\n\n=== CAPÍTULO 4: INTERFACES E CLASSES ABSTRATAS ===\n\n4.1 Interface\nDefine um contrato: lista de métodos que uma classe deve implementar.\nEm Python, usa-se ABC (Abstract Base Class) para simular interfaces.\n\n4.2 Diferença entre Interface e Classe Abstrata\n • Interface: apenas assinaturas de métodos, sem implementação\n • Classe Abstrata: pode ter métodos implementados e abstratos\n\n=== CAPÍTULO 5: BOAS PRÁTICAS ===\n\n5.1 Coesão e Acoplamento\n • Alta coesão: classe tem responsabilidade única e"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::11",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "==\n\n5.1 Coesão e Acoplamento\n • Alta coesão: classe tem responsabilidade única e bem definida (bom)\n • Baixo acoplamento: classes dependem minimamente umas das outras (bom)\n\n5.2 Composição vs Herança\nPrefira composição à herança quando:\n • A relação não é claramente \"é-um\"\n • Precisa de flexibilidade para trocar comportamentos em runtime\n • A hierarquia ficaria muito profunda\n\n5.3 Lei de Demeter\nUm objeto deve conhecer apenas seus colaboradores imediatos. Evite: objeto.metodo1().metodo2().metodo"
+  },
+  {
+    "chunk_id": "programacao_orientada_objetos.txt::12",
+    "source": "programacao_orientada_objetos.txt",
+    "text": "er apenas seus colaboradores imediatos. Evite: objeto.metodo1().metodo2().metodo3()\n\n=== CAPÍTULO 6: UML ===\n\n6.1 Diagrama de Classes\nRepresenta classes, atributos, métodos e relacionamentos.\nNotação: + público, - privado, # protegido\n\n6.2 Diagrama de Sequência\nRepresenta a interação entre objetos ao longo do tempo.\n\n6.3 Diagrama de Casos de Uso\nRepresenta as funcionalidades do sistema do ponto de vista do usuário."
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::0",
+    "source": "redes_de_computadores.txt",
+    "text": "REDES DE COMPUTADORES\nDisciplina: Redes de Computadores — Tecnologia da Informação\n\n=== CAPÍTULO 1: MODELO OSI E TCP/IP ===\n\n1.1 Modelo OSI (Open Systems Interconnection)\nO modelo OSI divide a comunicação em rede em 7 camadas, cada uma com responsabilidade específica:\n\n Camada 7 — Aplicação: interface com o usuário (HTTP, FTP, SMTP, DNS)\n Camada 6 — Apresentação: formatação, criptografia, compressão\n Camada 5 — Sessão: gerencia sessões de comunicação\n Camada 4 — Transporte: entrega confiável, co"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::1",
+    "source": "redes_de_computadores.txt",
+    "text": "o: gerencia sessões de comunicação\n Camada 4 — Transporte: entrega confiável, controle de fluxo (TCP, UDP)\n Camada 3 — Rede: roteamento e endereçamento lógico (IP)\n Camada 2 — Enlace: detecção de erros, MAC address (Ethernet, Wi-Fi)\n Camada 1 — Física: bits, cabos, sinais elétricos/ópticos\n\n1.2 Modelo TCP/IP\nO modelo TCP/IP simplifica o OSI em 4 camadas:\n • Aplicação (OSI 5,6,7): HTTP, DNS, SMTP\n • Transporte (OSI 4): TCP, UDP\n • Internet (OSI 3): IP, ICMP, ARP\n • Acesso à rede (OSI 1,2): Ethern"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::2",
+    "source": "redes_de_computadores.txt",
+    "text": ": TCP, UDP\n • Internet (OSI 3): IP, ICMP, ARP\n • Acesso à rede (OSI 1,2): Ethernet, Wi-Fi\n\n=== CAPÍTULO 2: PROTOCOLOS ESSENCIAIS ===\n\n2.1 TCP (Transmission Control Protocol)\nProtocolo orientado a conexão que garante entrega confiável e ordenada dos dados.\n\nThree-way handshake (estabelecimento de conexão):\n 1. Cliente envia SYN\n 2. Servidor responde SYN-ACK\n 3. Cliente confirma com ACK\n\nCaracterísticas:\n • Controle de fluxo (janela deslizante)\n • Controle de congestionamento\n • Retransmissão em c"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::3",
+    "source": "redes_de_computadores.txt",
+    "text": "fluxo (janela deslizante)\n • Controle de congestionamento\n • Retransmissão em caso de perda\n • Usado em: HTTP, HTTPS, FTP, SMTP\n\n2.2 UDP (User Datagram Protocol)\nProtocolo sem conexão, mais rápido que TCP mas sem garantia de entrega.\n • Sem handshake, sem controle de fluxo\n • Menor overhead\n • Usado em: streaming de vídeo, jogos online, DNS, VoIP\n\n2.3 HTTP e HTTPS\nHTTP (HyperText Transfer Protocol) opera na porta 80, sem criptografia.\nHTTPS adiciona camada TLS/SSL na porta 443, garantindo:\n • C"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::4",
+    "source": "redes_de_computadores.txt",
+    "text": ", sem criptografia.\nHTTPS adiciona camada TLS/SSL na porta 443, garantindo:\n • Confidencialidade (criptografia)\n • Integridade (hash)\n • Autenticidade (certificados)\n\nMétodos HTTP:\n • GET: recupera recurso\n • POST: envia dados para criação\n • PUT: atualiza recurso completo\n • PATCH: atualiza parcialmente\n • DELETE: remove recurso\n\n=== CAPÍTULO 3: ENDEREÇAMENTO IP ===\n\n3.1 IPv4\nEndereço de 32 bits dividido em 4 octetos (ex: 192.168.1.1).\nTotal de endereços: 2³² ≈ 4,3 bilhões.\n\nClasses:\n • Classe"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::5",
+    "source": "redes_de_computadores.txt",
+    "text": "s (ex: 192.168.1.1).\nTotal de endereços: 2³² ≈ 4,3 bilhões.\n\nClasses:\n • Classe A: 0.0.0.0 a 127.255.255.255 (grandes redes)\n • Classe B: 128.0.0.0 a 191.255.255.255 (redes médias)\n • Classe C: 192.0.0.0 a 223.255.255.255 (redes pequenas)\n\nEndereços privados (RFC 1918):\n • 10.0.0.0/8\n • 172.16.0.0/12\n • 192.168.0.0/16\n\n3.2 Sub-redes e CIDR\nA notação CIDR (ex: 192.168.1.0/24) indica quantos bits são usados para a rede.\n/24 = máscara 255.255.255.0 = 256 endereços (254 utilizáveis).\n\n3.3 IPv6\nEnder"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::6",
+    "source": "redes_de_computadores.txt",
+    "text": ".\n/24 = máscara 255.255.255.0 = 256 endereços (254 utilizáveis).\n\n3.3 IPv6\nEndereço de 128 bits em hexadecimal (ex: 2001:0db8:85a3::8a2e:0370:7334).\nTotal: 2¹²⁸ ≈ 340 undecilhões de endereços. Soluciona a escassez do IPv4.\n\n=== CAPÍTULO 4: DISPOSITIVOS DE REDE ===\n\n4.1 Hub\nOpera na camada física. Replica o sinal para todas as portas. Obsoleto.\n\n4.2 Switch\nOpera na camada de enlace. Encaminha frames baseado no endereço MAC.\nMantém tabela MAC para envio eficiente (unicast).\n\n4.3 Roteador\nOpera na"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::7",
+    "source": "redes_de_computadores.txt",
+    "text": "o MAC.\nMantém tabela MAC para envio eficiente (unicast).\n\n4.3 Roteador\nOpera na camada de rede. Encaminha pacotes entre redes diferentes usando tabelas de roteamento e o endereço IP de destino.\n\n4.4 Firewall\nFiltra tráfego baseado em regras de segurança. Pode operar em múltiplas camadas.\nTipos: packet filtering, stateful inspection, application layer (proxy).\n\n=== CAPÍTULO 5: DNS E DHCP ===\n\n5.1 DNS (Domain Name System)\nTraduz nomes de domínio em endereços IP.\nHierarquia: Root → TLD (.com, .br)"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::8",
+    "source": "redes_de_computadores.txt",
+    "text": "em)\nTraduz nomes de domínio em endereços IP.\nHierarquia: Root → TLD (.com, .br) → Domínio → Subdomínio\n\nTipos de registros:\n • A: nome → IPv4\n • AAAA: nome → IPv6\n • CNAME: alias para outro nome\n • MX: servidor de e-mail\n • NS: servidor de nomes\n\n5.2 DHCP (Dynamic Host Configuration Protocol)\nAtribui automaticamente: IP, máscara, gateway e DNS aos dispositivos da rede.\nProcesso DORA: Discover → Offer → Request → Acknowledge\n\n=== CAPÍTULO 6: SEGURANÇA EM REDES ===\n\n6.1 Principais Ataques\n • DoS/D"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::9",
+    "source": "redes_de_computadores.txt",
+    "text": "owledge\n\n=== CAPÍTULO 6: SEGURANÇA EM REDES ===\n\n6.1 Principais Ataques\n • DoS/DDoS: sobrecarga do servidor com requisições\n • Man-in-the-Middle: interceptação da comunicação\n • Spoofing: falsificação de identidade (IP, MAC, DNS)\n • Sniffing: captura de pacotes na rede\n\n6.2 Mecanismos de Defesa\n • VPN: túnel criptografado sobre rede pública\n • IDS/IPS: detecção e prevenção de intrusões\n • NAT: oculta endereços internos\n • VLAN: segmentação lógica da rede"
+  },
+  {
+    "chunk_id": "redes_de_computadores.txt::10",
+    "source": "redes_de_computadores.txt",
+    "text": "os\n • VLAN: segmentação lógica da rede"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::0",
+    "source": "sistemas_operacionais.txt",
+    "text": "SISTEMAS OPERACIONAIS\nDisciplina: Sistemas Operacionais — Tecnologia da Informação\n\n=== CAPÍTULO 1: CONCEITOS FUNDAMENTAIS ===\n\n1.1 O que é um Sistema Operacional?\nO Sistema Operacional (SO) é o software fundamental que gerencia os recursos de hardware e fornece serviços para os programas de aplicação. Atua como intermediário entre o usuário e o hardware.\n\nFunções principais:\n • Gerenciamento de processos\n • Gerenciamento de memória\n • Gerenciamento do sistema de arquivos\n • Gerenciamento de dis"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::1",
+    "source": "sistemas_operacionais.txt",
+    "text": "mento de memória\n • Gerenciamento do sistema de arquivos\n • Gerenciamento de dispositivos de entrada/saída\n • Segurança e controle de acesso\n\n1.2 Tipos de Sistemas Operacionais\n • Monoprogramado: executa um processo por vez (MS-DOS)\n • Multiprogramado: vários processos na memória simultaneamente\n • Multitarefa (Time-sharing): alterna rapidamente entre processos\n • Multiprocessador: usa múltiplos CPUs\n • Tempo real (RTOS): garante resposta em tempo determinístico\n\n=== CAPÍTULO 2: PROCESSOS E THRE"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::2",
+    "source": "sistemas_operacionais.txt",
+    "text": "TOS): garante resposta em tempo determinístico\n\n=== CAPÍTULO 2: PROCESSOS E THREADS ===\n\n2.1 Processo\nUm processo é um programa em execução. Inclui: código, dados, pilha, heap e contexto de execução (registradores, PC).\n\nEstados de um processo:\n • Novo: sendo criado\n • Pronto: aguardando CPU\n • Executando: usando a CPU\n • Bloqueado: aguardando evento (I/O)\n • Terminado: concluiu execução\n\nPCB (Process Control Block): estrutura que armazena todas as informações do processo no SO.\n\n2.2 Threads\nThr"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::3",
+    "source": "sistemas_operacionais.txt",
+    "text": "estrutura que armazena todas as informações do processo no SO.\n\n2.2 Threads\nThread é a unidade básica de utilização da CPU dentro de um processo. Múltiplas threads compartilham o espaço de endereçamento do processo (código, dados, heap), mas têm pilhas individuais.\n\nVantagens:\n • Criação mais rápida que processos\n • Comunicação mais eficiente (memória compartilhada)\n • Melhor aproveitamento de múltiplos núcleos\n\n2.3 Escalonamento de Processos\nO escalonador (scheduler) decide qual processo usa a"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::4",
+    "source": "sistemas_operacionais.txt",
+    "text": "Escalonamento de Processos\nO escalonador (scheduler) decide qual processo usa a CPU.\n\nAlgoritmos:\n • FIFO/FCFS: primeiro a chegar, primeiro a ser atendido\n • SJF (Shortest Job First): menor tempo de execução primeiro\n • Round Robin: cada processo recebe um quantum de tempo\n • Prioridade: processos com maior prioridade executam primeiro\n • Multilevel Queue: filas separadas por prioridade\n\n=== CAPÍTULO 3: SINCRONIZAÇÃO E CONCORRÊNCIA ===\n\n3.1 Problema da Seção Crítica\nQuando múltiplos processos a"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::5",
+    "source": "sistemas_operacionais.txt",
+    "text": "O E CONCORRÊNCIA ===\n\n3.1 Problema da Seção Crítica\nQuando múltiplos processos acessam recursos compartilhados, podem ocorrer condições de corrida (race conditions).\n\nRequisitos para solução:\n • Exclusão mútua: apenas um processo na seção crítica por vez\n • Progresso: se nenhum processo está na seção crítica, um deve poder entrar\n • Espera limitada: nenhum processo espera indefinidamente\n\n3.2 Mecanismos de Sincronização\n\nMutex (Mutual Exclusion):\nLock binário — garante acesso exclusivo.\n```\nlock"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::6",
+    "source": "sistemas_operacionais.txt",
+    "text": "ção\n\nMutex (Mutual Exclusion):\nLock binário — garante acesso exclusivo.\n```\nlock(mutex)\n // seção crítica\nunlock(mutex)\n```\n\nSemáforo:\nVariável inteira com operações atômicas wait (P) e signal (V).\n • Semáforo binário: equivalente ao mutex\n • Semáforo contado: controla acesso a N recursos\n\nMonitor:\nConstrução de alto nível que encapsula dados e procedimentos com exclusão mútua automática.\n\n3.3 Deadlock\nDeadlock ocorre quando processos ficam bloqueados esperando recursos que outros processos poss"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::7",
+    "source": "sistemas_operacionais.txt",
+    "text": "e quando processos ficam bloqueados esperando recursos que outros processos possuem.\n\nCondições de Coffman (todas devem ocorrer simultaneamente):\n 1. Exclusão mútua\n 2. Posse e espera\n 3. Sem preempção\n 4. Espera circular\n\nEstratégias:\n • Prevenção: eliminar uma das condições de Coffman\n • Detecção e recuperação: detectar e matar processos\n • Evitação: Algoritmo do Banqueiro\n\n=== CAPÍTULO 4: GERENCIAMENTO DE MEMÓRIA ===\n\n4.1 Técnicas de Alocação\n\nParticionamento fixo: memória dividida em partiçõ"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::8",
+    "source": "sistemas_operacionais.txt",
+    "text": "===\n\n4.1 Técnicas de Alocação\n\nParticionamento fixo: memória dividida em partições de tamanho fixo. Sofre de fragmentação interna.\n\nParticionamento dinâmico: partições criadas conforme necessidade. Sofre de fragmentação externa.\n\n4.2 Memória Virtual\nPermite que processos usem mais memória do que a disponível fisicamente, usando o disco como extensão da RAM.\n\nPaginação:\n • Memória dividida em páginas de tamanho fixo (ex: 4KB)\n • Mapeamento via tabela de páginas (virtual → físico)\n • Page fault: p"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::9",
+    "source": "sistemas_operacionais.txt",
+    "text": "ex: 4KB)\n • Mapeamento via tabela de páginas (virtual → físico)\n • Page fault: página não está na RAM, deve ser carregada do disco\n\nSegmentação:\n • Memória dividida em segmentos de tamanho variável (código, dados, pilha)\n • Mais próximo da visão do programador\n\n4.3 Algoritmos de Substituição de Páginas\n • FIFO: remove a página mais antiga\n • LRU (Least Recently Used): remove a menos usada recentemente\n • Ótimo: remove a que será usada mais tarde no futuro (teórico)\n • Clock: aproximação eficient"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::10",
+    "source": "sistemas_operacionais.txt",
+    "text": "e a que será usada mais tarde no futuro (teórico)\n • Clock: aproximação eficiente do LRU\n\n=== CAPÍTULO 5: SISTEMA DE ARQUIVOS ===\n\n5.1 Conceitos\n • Arquivo: conjunto de bytes com nome e metadados\n • Diretório: estrutura que organiza arquivos hierarquicamente\n • Inode: estrutura que armazena metadados do arquivo (Unix)\n • Permissões: leitura (r), escrita (w), execução (x) para owner, group, others\n\n5.2 Sistemas de Arquivos Comuns\n • FAT32: simples, compatível, limite de 4GB por arquivo\n • NTFS: W"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::11",
+    "source": "sistemas_operacionais.txt",
+    "text": "uivos Comuns\n • FAT32: simples, compatível, limite de 4GB por arquivo\n • NTFS: Windows, journaling, permissões, compressão\n • ext4: Linux, journaling, grande capacidade\n • APFS: Apple, otimizado para SSD, criptografia nativa\n\n5.3 Journaling\nTécnica que registra operações antes de executá-las, permitindo recuperação após falhas sem corrupção de dados.\n\n=== CAPÍTULO 6: COMANDOS LINUX ESSENCIAIS ===\n\nNavegação:\n ls -la # listar arquivos com detalhes\n cd /caminho # mudar diretório\n pwd # diretório a"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::12",
+    "source": "sistemas_operacionais.txt",
+    "text": "# listar arquivos com detalhes\n cd /caminho # mudar diretório\n pwd # diretório atual\n find / -name arquivo # buscar arquivo\n\nProcessos:\n ps aux # listar processos\n top / htop # monitor de processos\n kill -9 PID # encerrar processo\n nice / renice # alterar prioridade\n\nPermissões:\n chmod 755 arquivo # rwxr-xr-x\n chown user:group arquivo\n sudo comando # executar como root\n\nRede:\n ifconfig / ip addr # configuração de rede\n ping host # testar conectividade\n netstat -tuln # portas abertas\n ss -tuln #"
+  },
+  {
+    "chunk_id": "sistemas_operacionais.txt::13",
+    "source": "sistemas_operacionais.txt",
+    "text": "e\n ping host # testar conectividade\n netstat -tuln # portas abertas\n ss -tuln # alternativa moderna ao netstat"
+  }
+]

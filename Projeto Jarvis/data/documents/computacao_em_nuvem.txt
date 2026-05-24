@@ -1,0 +1,182 @@
+COMPUTAÇÃO EM NUVEM
+Disciplina: Computação em Nuvem — Tecnologia da Informação
+
+=== CAPÍTULO 1: FUNDAMENTOS ===
+
+1.1 O que é Cloud Computing?
+Computação em nuvem é o fornecimento de serviços de TI (servidores, armazenamento, bancos de dados, redes, software) pela internet ("nuvem"), com pagamento pelo uso (pay-as-you-go).
+
+Características essenciais (NIST):
+  • Autoatendimento sob demanda: provisionar recursos sem interação humana
+  • Amplo acesso à rede: disponível via internet em qualquer dispositivo
+  • Pool de recursos: recursos compartilhados entre múltiplos clientes
+  • Elasticidade rápida: escalar para cima ou baixo rapidamente
+  • Serviço medido: cobrança baseada no consumo real
+
+1.2 Modelos de Serviço
+
+IaaS (Infrastructure as a Service):
+Fornece infraestrutura virtualizada (VMs, armazenamento, redes).
+O cliente gerencia: SO, middleware, aplicações.
+Exemplos: AWS EC2, Google Compute Engine, Azure VMs.
+
+PaaS (Platform as a Service):
+Fornece plataforma para desenvolvimento e deploy de aplicações.
+O cliente gerencia: apenas as aplicações e dados.
+Exemplos: Heroku, Google App Engine, AWS Elastic Beanstalk.
+
+SaaS (Software as a Service):
+Fornece software completo via internet.
+O cliente usa: apenas o software.
+Exemplos: Gmail, Office 365, Salesforce, Zoom.
+
+FaaS (Function as a Service) / Serverless:
+Executa funções individuais sob demanda, sem gerenciar servidores.
+Exemplos: AWS Lambda, Google Cloud Functions, Azure Functions.
+
+1.3 Modelos de Implantação
+  • Nuvem pública: infraestrutura de terceiros (AWS, Azure, GCP)
+  • Nuvem privada: infraestrutura própria da organização
+  • Nuvem híbrida: combinação de pública e privada
+  • Multicloud: uso de múltiplos provedores de nuvem
+
+=== CAPÍTULO 2: PRINCIPAIS PROVEDORES ===
+
+2.1 AWS (Amazon Web Services)
+Maior provedor de nuvem do mundo (32% do mercado).
+
+Serviços principais:
+  • EC2: máquinas virtuais (Elastic Compute Cloud)
+  • S3: armazenamento de objetos (Simple Storage Service)
+  • RDS: banco de dados relacional gerenciado
+  • Lambda: computação serverless
+  • VPC: rede virtual privada
+  • IAM: gerenciamento de identidade e acesso
+  • CloudWatch: monitoramento e logs
+
+2.2 Microsoft Azure
+Segundo maior provedor (22% do mercado). Forte integração com produtos Microsoft.
+
+Serviços principais:
+  • Azure VMs, Azure Blob Storage
+  • Azure SQL Database
+  • Azure Functions
+  • Azure Active Directory
+  • Azure DevOps
+
+2.3 Google Cloud Platform (GCP)
+Terceiro maior provedor. Forte em IA/ML e Kubernetes.
+
+Serviços principais:
+  • Compute Engine, Cloud Storage
+  • BigQuery: data warehouse para análise
+  • Kubernetes Engine (GKE)
+  • Vertex AI: plataforma de ML
+  • Cloud Spanner: banco global
+
+=== CAPÍTULO 3: VIRTUALIZAÇÃO E CONTÊINERES ===
+
+3.1 Virtualização
+Permite executar múltiplos sistemas operacionais em um único hardware físico usando um hypervisor.
+
+Tipos de hypervisor:
+  • Tipo 1 (bare-metal): executa diretamente no hardware (VMware ESXi, Hyper-V)
+  • Tipo 2 (hosted): executa sobre um SO hospedeiro (VirtualBox, VMware Workstation)
+
+3.2 Contêineres
+Contêineres empacotam uma aplicação e suas dependências em uma unidade isolada, compartilhando o kernel do SO hospedeiro. Mais leves e rápidos que VMs.
+
+Docker:
+```bash
+# Criar imagem
+docker build -t minha-app:1.0 .
+
+# Executar contêiner
+docker run -d -p 8080:80 --name meu-app minha-app:1.0
+
+# Listar contêineres
+docker ps
+
+# Parar e remover
+docker stop meu-app && docker rm meu-app
+```
+
+Docker Compose (múltiplos serviços):
+```yaml
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_PASSWORD: senha123
+```
+
+3.3 Kubernetes (K8s)
+Orquestrador de contêineres para implantação, escalonamento e gerenciamento automatizado.
+
+Conceitos:
+  • Pod: menor unidade, um ou mais contêineres
+  • Deployment: gerencia réplicas de pods
+  • Service: expõe pods na rede
+  • Ingress: roteamento HTTP externo
+  • ConfigMap/Secret: configurações e segredos
+
+=== CAPÍTULO 4: ESCALABILIDADE E ALTA DISPONIBILIDADE ===
+
+4.1 Escalabilidade
+  • Vertical (Scale Up): aumentar recursos de um servidor (CPU, RAM)
+  • Horizontal (Scale Out): adicionar mais servidores
+
+4.2 Load Balancing
+Distribui tráfego entre múltiplos servidores.
+Algoritmos: Round Robin, Least Connections, IP Hash.
+
+4.3 Alta Disponibilidade
+  • SLA (Service Level Agreement): acordo de nível de serviço
+  • 99.9% = ~8.7 horas de downtime/ano
+  • 99.99% = ~52 minutos de downtime/ano
+  • 99.999% = ~5 minutos de downtime/ano
+
+Estratégias:
+  • Replicação: múltiplas instâncias do serviço
+  • Failover automático: troca automática em caso de falha
+  • Multi-AZ: distribuição em zonas de disponibilidade
+
+4.4 CDN (Content Delivery Network)
+Rede de servidores distribuídos globalmente que serve conteúdo a partir do servidor mais próximo do usuário. Reduz latência e aumenta disponibilidade.
+Exemplos: CloudFront (AWS), Cloudflare, Fastly.
+
+=== CAPÍTULO 5: SEGURANÇA NA NUVEM ===
+
+5.1 Modelo de Responsabilidade Compartilhada
+  • Provedor: segurança DA nuvem (hardware, infraestrutura)
+  • Cliente: segurança NA nuvem (dados, acesso, configurações)
+
+5.2 Boas Práticas
+  • Princípio do menor privilégio (IAM)
+  • Criptografia em repouso e em trânsito
+  • MFA para contas administrativas
+  • Monitoramento e alertas (CloudWatch, Azure Monitor)
+  • Backup e disaster recovery
+  • VPC com sub-redes privadas e públicas
+
+=== CAPÍTULO 6: CUSTOS E OTIMIZAÇÃO ===
+
+6.1 Modelos de Preço
+  • On-demand: paga pelo uso sem compromisso
+  • Reserved Instances: desconto de até 72% com compromisso de 1-3 anos
+  • Spot Instances: usa capacidade ociosa, até 90% mais barato
+  • Savings Plans: compromisso de gasto mínimo
+
+6.2 Boas Práticas de Custo
+  • Right-sizing: escolher o tipo de instância adequado
+  • Auto-scaling: escalar apenas quando necessário
+  • Monitorar e alertar sobre gastos
+  • Apagar recursos não utilizados (dev/test)
+  • Usar camadas de armazenamento adequadas (S3 Intelligent-Tiering)

@@ -1,0 +1,190 @@
+MACHINE LEARNING E CIÊNCIA DE DADOS
+Disciplina: Machine Learning — Tecnologia da Informação
+
+=== CAPÍTULO 1: FUNDAMENTOS DE ML ===
+
+1.1 O que é Machine Learning?
+Machine Learning é um subcampo da IA que permite que sistemas aprendam padrões a partir de dados e façam previsões ou decisões sem serem explicitamente programados para cada situação.
+
+Pipeline típico de ML:
+  1. Coleta de dados
+  2. Exploração e análise (EDA)
+  3. Pré-processamento e feature engineering
+  4. Seleção e treinamento do modelo
+  5. Avaliação e validação
+  6. Deploy e monitoramento
+
+1.2 Tipos de Aprendizado
+
+Supervisionado:
+O modelo aprende a partir de dados rotulados (pares entrada → saída).
+  • Classificação: prever categoria (spam/não spam, diagnóstico)
+  • Regressão: prever valor contínuo (preço de imóvel, temperatura)
+
+Não Supervisionado:
+O modelo encontra padrões em dados sem rótulos.
+  • Clustering: agrupar dados similares (K-means, DBSCAN)
+  • Redução de dimensionalidade: PCA, t-SNE, UMAP
+  • Detecção de anomalias
+
+Por Reforço:
+Um agente aprende interagindo com o ambiente, recebendo recompensas ou punições.
+Aplicações: jogos (AlphaGo), robótica, veículos autônomos.
+
+=== CAPÍTULO 2: ALGORITMOS DE CLASSIFICAÇÃO ===
+
+2.1 Regressão Logística
+Apesar do nome, é um classificador. Modela a probabilidade de uma amostra pertencer a uma classe usando a função sigmoide:
+
+σ(z) = 1 / (1 + e^(-z))
+
+onde z = w·x + b (combinação linear das features).
+
+Treinamento: minimiza a Cross-Entropy Loss via gradiente descendente.
+Vantagens: interpretável, eficiente, baseline sólido.
+Desvantagens: assume linearidade na fronteira de decisão.
+
+2.2 K-Nearest Neighbors (KNN)
+Classifica uma amostra com base nas K amostras mais próximas no espaço de features.
+  • K pequeno: modelo complexo, overfitting
+  • K grande: modelo simples, underfitting
+  • Distância Euclidiana é a mais comum
+  • Sensível à escala dos dados (normalizar antes)
+
+2.3 Árvores de Decisão
+Divide recursivamente os dados usando perguntas sobre features até atingir nós puros.
+Critérios de divisão: Gini Index, Entropia (Information Gain).
+Vantagens: interpretável, lida com dados mistos.
+Desvantagens: propenso a overfitting.
+
+2.4 Random Forest
+Ensemble de árvores de decisão treinadas com subconjuntos aleatórios de dados e features (bagging + feature randomness).
+Reduz overfitting, mais robusto que uma única árvore.
+Feature importance: indica quais features mais contribuem.
+
+2.5 SVM (Support Vector Machine)
+Encontra o hiperplano que maximiza a margem entre as classes.
+Kernel trick: projeta dados em espaço de maior dimensão (kernel RBF, polinomial).
+Eficaz em alta dimensionalidade, mas lento para grandes datasets.
+
+2.6 Gradient Boosting (XGBoost, LightGBM)
+Ensemble sequencial onde cada modelo corrige os erros do anterior.
+Estado da arte para dados tabulares em competições de ML.
+XGBoost: regularização L1/L2, tratamento de missing values.
+
+=== CAPÍTULO 3: REGRESSÃO ===
+
+3.1 Regressão Linear
+Modela a relação linear entre variáveis independentes (X) e dependente (y):
+y = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ + ε
+
+Custo: MSE (Mean Squared Error) = (1/n) Σ(yᵢ - ŷᵢ)²
+Estimativa dos coeficientes: Mínimos Quadrados Ordinários (OLS) ou Gradiente Descendente.
+
+Suposições:
+  • Linearidade
+  • Independência dos erros
+  • Homocedasticidade (variância constante dos erros)
+  • Normalidade dos erros
+
+3.2 Regularização
+Penaliza coeficientes grandes para evitar overfitting.
+  • Ridge (L2): penaliza a soma dos quadrados dos coeficientes
+  • Lasso (L1): penaliza a soma dos valores absolutos; pode zerar coeficientes (seleção de features)
+  • Elastic Net: combinação de L1 e L2
+
+=== CAPÍTULO 4: AVALIAÇÃO DE MODELOS ===
+
+4.1 Métricas de Classificação
+  • Acurácia: (TP+TN) / total — enganosa em dados desbalanceados
+  • Precisão: TP / (TP+FP) — dos previstos positivos, quantos são realmente
+  • Recall: TP / (TP+FN) — dos positivos reais, quantos foram detectados
+  • F1-Score: média harmônica de precisão e recall
+  • AUC-ROC: área sob a curva ROC, mede discriminação geral
+
+Matriz de Confusão:
+              Previsto Positivo   Previsto Negativo
+Real Positivo       TP                  FN
+Real Negativo       FP                  TN
+
+4.2 Métricas de Regressão
+  • MAE (Mean Absolute Error): média dos erros absolutos
+  • MSE (Mean Squared Error): média dos erros quadrados (penaliza outliers)
+  • RMSE: raiz do MSE (mesma unidade da variável)
+  • R² (coeficiente de determinação): proporção da variância explicada
+
+4.3 Validação Cruzada (Cross-Validation)
+Divide os dados em K folds; treina em K-1 e testa em 1, repetindo K vezes.
+K=5 ou K=10 são os mais comuns.
+Evita overfitting ao conjunto de validação.
+
+4.4 Overfitting e Underfitting
+  • Underfitting: modelo muito simples, alto viés, mal desempenho em treino e teste
+  • Overfitting: modelo muito complexo, memoriza treino, mal desempenho em teste
+  • Bias-Variance Tradeoff: equilíbrio entre viés e variância
+
+=== CAPÍTULO 5: PRÉ-PROCESSAMENTO ===
+
+5.1 Tratamento de Dados Faltantes
+  • Remoção: eliminar linhas/colunas com muitos faltantes
+  • Imputação simples: média, mediana, moda
+  • Imputação avançada: KNN imputer, MICE
+
+5.2 Normalização e Padronização
+  • Min-Max Scaling: transforma para [0,1] → x' = (x-min)/(max-min)
+  • Z-score (Standardization): média=0, desvio=1 → x' = (x-μ)/σ
+
+5.3 Encoding de Variáveis Categóricas
+  • Label Encoding: converte categorias em inteiros (usar com árvores)
+  • One-Hot Encoding: cria coluna binária por categoria
+  • Target Encoding: média da variável alvo por categoria
+
+5.4 Feature Engineering
+Criação de novas features a partir das existentes para melhorar o modelo.
+  • Interações entre features
+  • Transformações (log, raiz quadrada)
+  • Features temporais (dia da semana, mês, trimestre)
+
+=== CAPÍTULO 6: FERRAMENTAS PYTHON ===
+
+6.1 Bibliotecas Essenciais
+  • NumPy: operações numéricas e arrays multidimensionais
+  • Pandas: manipulação e análise de dados (DataFrames)
+  • Matplotlib/Seaborn: visualização de dados
+  • Scikit-learn: algoritmos de ML, pré-processamento, avaliação
+  • XGBoost/LightGBM: gradient boosting de alta performance
+  • TensorFlow/PyTorch: deep learning
+
+6.2 Exemplo Completo com Scikit-learn
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+
+# Carregar dados
+df = pd.read_csv('dados.csv')
+X = df.drop('target', axis=1)
+y = df['target']
+
+# Dividir treino/teste
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Normalizar
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test  = scaler.transform(X_test)
+
+# Treinar modelo
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+
+# Avaliar
+y_pred = model.predict(X_test)
+print(classification_report(y_test, y_pred))
+
+# Validação cruzada
+scores = cross_val_score(model, X_train, y_train, cv=5, scoring='f1')
+print(f"F1 médio: {scores.mean():.3f} ± {scores.std():.3f}")
+```

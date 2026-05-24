@@ -1,0 +1,129 @@
+REDES DE COMPUTADORES
+Disciplina: Redes de Computadores — Tecnologia da Informação
+
+=== CAPÍTULO 1: MODELO OSI E TCP/IP ===
+
+1.1 Modelo OSI (Open Systems Interconnection)
+O modelo OSI divide a comunicação em rede em 7 camadas, cada uma com responsabilidade específica:
+
+  Camada 7 — Aplicação: interface com o usuário (HTTP, FTP, SMTP, DNS)
+  Camada 6 — Apresentação: formatação, criptografia, compressão
+  Camada 5 — Sessão: gerencia sessões de comunicação
+  Camada 4 — Transporte: entrega confiável, controle de fluxo (TCP, UDP)
+  Camada 3 — Rede: roteamento e endereçamento lógico (IP)
+  Camada 2 — Enlace: detecção de erros, MAC address (Ethernet, Wi-Fi)
+  Camada 1 — Física: bits, cabos, sinais elétricos/ópticos
+
+1.2 Modelo TCP/IP
+O modelo TCP/IP simplifica o OSI em 4 camadas:
+  • Aplicação (OSI 5,6,7): HTTP, DNS, SMTP
+  • Transporte (OSI 4): TCP, UDP
+  • Internet (OSI 3): IP, ICMP, ARP
+  • Acesso à rede (OSI 1,2): Ethernet, Wi-Fi
+
+=== CAPÍTULO 2: PROTOCOLOS ESSENCIAIS ===
+
+2.1 TCP (Transmission Control Protocol)
+Protocolo orientado a conexão que garante entrega confiável e ordenada dos dados.
+
+Three-way handshake (estabelecimento de conexão):
+  1. Cliente envia SYN
+  2. Servidor responde SYN-ACK
+  3. Cliente confirma com ACK
+
+Características:
+  • Controle de fluxo (janela deslizante)
+  • Controle de congestionamento
+  • Retransmissão em caso de perda
+  • Usado em: HTTP, HTTPS, FTP, SMTP
+
+2.2 UDP (User Datagram Protocol)
+Protocolo sem conexão, mais rápido que TCP mas sem garantia de entrega.
+  • Sem handshake, sem controle de fluxo
+  • Menor overhead
+  • Usado em: streaming de vídeo, jogos online, DNS, VoIP
+
+2.3 HTTP e HTTPS
+HTTP (HyperText Transfer Protocol) opera na porta 80, sem criptografia.
+HTTPS adiciona camada TLS/SSL na porta 443, garantindo:
+  • Confidencialidade (criptografia)
+  • Integridade (hash)
+  • Autenticidade (certificados)
+
+Métodos HTTP:
+  • GET: recupera recurso
+  • POST: envia dados para criação
+  • PUT: atualiza recurso completo
+  • PATCH: atualiza parcialmente
+  • DELETE: remove recurso
+
+=== CAPÍTULO 3: ENDEREÇAMENTO IP ===
+
+3.1 IPv4
+Endereço de 32 bits dividido em 4 octetos (ex: 192.168.1.1).
+Total de endereços: 2³² ≈ 4,3 bilhões.
+
+Classes:
+  • Classe A: 0.0.0.0 a 127.255.255.255 (grandes redes)
+  • Classe B: 128.0.0.0 a 191.255.255.255 (redes médias)
+  • Classe C: 192.0.0.0 a 223.255.255.255 (redes pequenas)
+
+Endereços privados (RFC 1918):
+  • 10.0.0.0/8
+  • 172.16.0.0/12
+  • 192.168.0.0/16
+
+3.2 Sub-redes e CIDR
+A notação CIDR (ex: 192.168.1.0/24) indica quantos bits são usados para a rede.
+/24 = máscara 255.255.255.0 = 256 endereços (254 utilizáveis).
+
+3.3 IPv6
+Endereço de 128 bits em hexadecimal (ex: 2001:0db8:85a3::8a2e:0370:7334).
+Total: 2¹²⁸ ≈ 340 undecilhões de endereços. Soluciona a escassez do IPv4.
+
+=== CAPÍTULO 4: DISPOSITIVOS DE REDE ===
+
+4.1 Hub
+Opera na camada física. Replica o sinal para todas as portas. Obsoleto.
+
+4.2 Switch
+Opera na camada de enlace. Encaminha frames baseado no endereço MAC.
+Mantém tabela MAC para envio eficiente (unicast).
+
+4.3 Roteador
+Opera na camada de rede. Encaminha pacotes entre redes diferentes usando tabelas de roteamento e o endereço IP de destino.
+
+4.4 Firewall
+Filtra tráfego baseado em regras de segurança. Pode operar em múltiplas camadas.
+Tipos: packet filtering, stateful inspection, application layer (proxy).
+
+=== CAPÍTULO 5: DNS E DHCP ===
+
+5.1 DNS (Domain Name System)
+Traduz nomes de domínio em endereços IP.
+Hierarquia: Root → TLD (.com, .br) → Domínio → Subdomínio
+
+Tipos de registros:
+  • A: nome → IPv4
+  • AAAA: nome → IPv6
+  • CNAME: alias para outro nome
+  • MX: servidor de e-mail
+  • NS: servidor de nomes
+
+5.2 DHCP (Dynamic Host Configuration Protocol)
+Atribui automaticamente: IP, máscara, gateway e DNS aos dispositivos da rede.
+Processo DORA: Discover → Offer → Request → Acknowledge
+
+=== CAPÍTULO 6: SEGURANÇA EM REDES ===
+
+6.1 Principais Ataques
+  • DoS/DDoS: sobrecarga do servidor com requisições
+  • Man-in-the-Middle: interceptação da comunicação
+  • Spoofing: falsificação de identidade (IP, MAC, DNS)
+  • Sniffing: captura de pacotes na rede
+
+6.2 Mecanismos de Defesa
+  • VPN: túnel criptografado sobre rede pública
+  • IDS/IPS: detecção e prevenção de intrusões
+  • NAT: oculta endereços internos
+  • VLAN: segmentação lógica da rede

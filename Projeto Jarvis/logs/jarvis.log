@@ -1,0 +1,111 @@
+{"ts": "2026-05-23T20:55:01.779Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: introducao_ia.txt (4531 chars)"}
+{"ts": "2026-05-23T20:55:01.779Z", "level": "INFO", "logger": "jarvis", "message": "Total de documentos carregados: 1"}
+{"ts": "2026-05-23T20:55:01.780Z", "level": "INFO", "logger": "jarvis", "message": "Total de chunks gerados: 11"}
+{"ts": "2026-05-23T20:55:01.781Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-23T20:55:14.536Z", "level": "INFO", "logger": "jarvis", "message": "Gerando embeddings para 11 chunks..."}
+{"ts": "2026-05-23T20:55:14.945Z", "level": "INFO", "logger": "jarvis", "message": "Índice FAISS salvo em: C:\\Users\\ESTER\\Documents\\Ester\\faculdade\\2026\\Inteligencia artificial\\Projeto Jarvis\\data\\embeddings\\faiss.index"}
+{"ts": "2026-05-23T20:56:00.824Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T20:56:24.346Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'O que tenho hoje?'"}
+{"ts": "2026-05-23T20:56:25.597Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 401 - {'error': 'http_error', 'message': 'Invalid API token', 'request_id': ''}"}
+{"ts": "2026-05-23T20:56:25.648Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'Liste minhas tarefas'"}
+{"ts": "2026-05-23T20:56:25.693Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 401 - {'error': 'http_error', 'message': 'Invalid API token', 'request_id': ''}"}
+{"ts": "2026-05-23T20:56:25.694Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'Adicione tarefa estudar para a prova de IA'"}
+{"ts": "2026-05-23T20:56:25.739Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 401 - {'error': 'http_error', 'message': 'Invalid API token', 'request_id': ''}"}
+{"ts": "2026-05-23T20:56:55.170Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'o que tenho hoje?'"}
+{"ts": "2026-05-23T20:56:55.316Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 401 - {'error': 'http_error', 'message': 'Invalid API token', 'request_id': ''}"}
+{"ts": "2026-05-23T20:58:39.941Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T20:58:59.361Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'o que tenho hoje?'"}
+{"ts": "2026-05-23T20:59:00.012Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 401 - {'error': 'http_error', 'message': 'Invalid API token', 'request_id': ''}"}
+{"ts": "2026-05-23T21:01:48.321Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T21:02:00.451Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'o que tenho pra hoje?'"}
+{"ts": "2026-05-23T21:02:01.564Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 404 - {'error': {'message': 'The model `gemma-3-12b-it` does not exist.', 'type': 'NotFoundError', 'param': 'model', 'code': 404}}"}
+{"ts": "2026-05-23T21:03:25.859Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T21:03:35.368Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'o que tenho hoje?'"}
+{"ts": "2026-05-23T21:03:36.463Z", "level": "ERROR", "logger": "jarvis", "message": "Erro na chamada à LLM: Error code: 400 - {'error': {'message': '\"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set', 'type': 'BadRequestError', 'param': None, 'code': 400}}"}
+{"ts": "2026-05-23T21:31:44.177Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T21:31:56.050Z", "level": "ERROR", "logger": "jarvis", "message": "Erro no loop interativo: name 'logger' is not defined"}
+{"ts": "2026-05-23T21:33:15.665Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T21:33:21.918Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'o que tenho hoje?'"}
+{"ts": "2026-05-23T21:33:28.458Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: {\"ferramenta\": \"consultar_agenda_hoje\", \"argumentos\": {}}\n"}
+{"ts": "2026-05-23T21:33:28.458Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: consultar_agenda_hoje({})"}
+{"ts": "2026-05-23T21:33:28.458Z", "level": "ERROR", "logger": "jarvis", "message": "Erro no loop interativo: name '_execute_tool' is not defined"}
+{"ts": "2026-05-23T21:34:26.549Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T21:34:36.102Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'o que tenho hoje?'"}
+{"ts": "2026-05-23T21:34:37.658Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: {\"ferramenta\": \"consultar_agenda_hoje\", \"argumentos\": {}}\n"}
+{"ts": "2026-05-23T21:34:37.658Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: consultar_agenda_hoje({})"}
+{"ts": "2026-05-23T21:34:37.666Z", "level": "INFO", "logger": "jarvis", "message": "[TOOL] consultar_agenda_hoje", "tool": "consultar_agenda_hoje", "input": {}, "output": "📆 Agenda de hoje — 2026-05-23:\n\n  • 📅 2026-05-23 | ⏰ 08:00 | 📚 Inteligência Artificial | 🏷️  Tipo: Aula | 📍 Sala 101 | 📝 Capítulo 9 — Redes Neurais Profundas\n  • 📅 2026-05-23 | ⏰ 10:00 | 📚 Banco de Dados II | 🏷️  Tipo: Aula | 📍 Laboratório 3 | 📝 Exercícios de SQL avançado"}
+{"ts": "2026-05-23T21:34:40.852Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta final: 354 chars"}
+{"ts": "2026-05-23T21:35:13.217Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'tenho prova amanhã?'"}
+{"ts": "2026-05-23T21:35:14.530Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: {\"ferramenta\": \"verificar_prova\", \"argumentos\": {\"data\": \"2026-05-24\"}}"}
+{"ts": "2026-05-23T21:35:14.530Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: verificar_prova({'data': '2026-05-24'})"}
+{"ts": "2026-05-23T21:35:14.534Z", "level": "INFO", "logger": "jarvis", "message": "[TOOL] verificar_prova", "tool": "verificar_prova", "input": {"data": "2026-05-24"}, "output": "⚠️  Provas em 2026-05-24:\n\n  🎓 📅 2026-05-24 | ⏰ 14:00 | 📚 Cálculo III | 🏷️  Tipo: Prova | 📍 Auditório B | 📝 Conteúdo: Integrais múltiplas e séries de Taylor"}
+{"ts": "2026-05-23T21:35:16.430Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta final: 238 chars"}
+{"ts": "2026-05-23T21:35:34.035Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'me ajude com o conteudo'"}
+{"ts": "2026-05-23T21:35:35.485Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: {\"ferramenta\": \"buscar_material_rag\", \"argumentos\": {\"pergunta\": \"explicação sobre integrais múltiplas e séries de Taylor para Cálculo III\"}}\n"}
+{"ts": "2026-05-23T21:35:35.485Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: buscar_material_rag({'pergunta': 'explicação sobre integrais múltiplas e séries de Taylor para Cálculo III'})"}
+{"ts": "2026-05-23T21:35:59.991Z", "level": "INFO", "logger": "jarvis", "message": "Índice carregado: 11 vetores"}
+{"ts": "2026-05-23T21:35:59.992Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-23T21:36:04.542Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG: 4 chunks recuperados para 'explicação sobre integrais múltiplas e séries de Taylor para...'"}
+{"ts": "2026-05-23T21:36:05.671Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG resposta gerada (94 chars)"}
+{"ts": "2026-05-23T21:36:05.674Z", "level": "INFO", "logger": "jarvis", "message": "[TOOL] buscar_material_rag", "tool": "buscar_material_rag", "input": {"pergunta": "explicação sobre integrais múltiplas e séries de Taylor para Cálculo III"}, "output": "Não encontrei informações sobre integrais múltiplas e séries de Taylor no material disponível."}
+{"ts": "2026-05-23T21:36:09.746Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta final: 702 chars"}
+{"ts": "2026-05-23T21:52:03.284Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-23T21:52:40.986Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'faça um resumo dos conteudos de banco de dados'"}
+{"ts": "2026-05-23T21:53:20.786Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: Para te fornecer um resumo dos conteúdos de banco de dados, preciso primeiro acessar os materiais de estudo relevantes. Por favor, me diga qual o contexto específico de \"banco de dados\" que você gosta"}
+{"ts": "2026-05-23T21:53:20.786Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: buscar_material_rag({'pergunta': 'resumo dos conteúdos de banco de dados'})"}
+{"ts": "2026-05-23T21:53:27.398Z", "level": "INFO", "logger": "jarvis", "message": "Índice carregado: 11 vetores"}
+{"ts": "2026-05-23T21:53:27.398Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-23T21:53:31.835Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG: 4 chunks recuperados para 'resumo dos conteúdos de banco de dados...'"}
+{"ts": "2026-05-23T21:53:37.854Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG resposta gerada (312 chars)"}
+{"ts": "2026-05-23T21:53:37.854Z", "level": "INFO", "logger": "jarvis", "message": "[TOOL] buscar_material_rag", "tool": "buscar_material_rag", "input": {"pergunta": "resumo dos conteúdos de banco de dados"}, "output": "Não encontrei informações sobre banco de dados nos trechos fornecidos. O material disponível aborda tópicos como neurônios artificiais, redes neurais profundas, redes neurais convolucionais, regressão logística, aprendizado de máquina (supervisionado e não supervisionado) e RAG (Retrieval-Augmented Generation)."}
+{"ts": "2026-05-23T21:53:41.350Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta final: 504 chars"}
+{"ts": "2026-05-24T12:16:17.596Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: banco_de_dados.txt (5282 chars)"}
+{"ts": "2026-05-24T12:16:17.599Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: computacao_em_nuvem.txt (5994 chars)"}
+{"ts": "2026-05-24T12:16:17.600Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: desenvolvimento_web.txt (6411 chars)"}
+{"ts": "2026-05-24T12:16:17.601Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: engenharia_de_software.txt (5973 chars)"}
+{"ts": "2026-05-24T12:16:17.603Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: estruturas_de_dados.txt (5080 chars)"}
+{"ts": "2026-05-24T12:16:17.608Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: introducao_ia.txt (4531 chars)"}
+{"ts": "2026-05-24T12:16:17.610Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: machine_learning.txt (7079 chars)"}
+{"ts": "2026-05-24T12:16:17.613Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: programacao_orientada_objetos.txt (5789 chars)"}
+{"ts": "2026-05-24T12:16:17.617Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: redes_de_computadores.txt (4287 chars)"}
+{"ts": "2026-05-24T12:16:17.619Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: sistemas_operacionais.txt (5718 chars)"}
+{"ts": "2026-05-24T12:16:17.620Z", "level": "INFO", "logger": "jarvis", "message": "Total de documentos carregados: 10"}
+{"ts": "2026-05-24T12:16:17.628Z", "level": "INFO", "logger": "jarvis", "message": "Total de chunks gerados: 135"}
+{"ts": "2026-05-24T12:16:17.629Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-24T12:16:22.258Z", "level": "INFO", "logger": "jarvis", "message": "Gerando embeddings para 135 chunks..."}
+{"ts": "2026-05-24T12:16:31.599Z", "level": "INFO", "logger": "jarvis", "message": "Índice FAISS salvo em: C:\\Users\\ESTER\\Documents\\Ester\\faculdade\\2026\\Inteligencia artificial\\Projeto Jarvis\\data\\embeddings\\faiss.index"}
+{"ts": "2026-05-24T12:16:54.699Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-24T12:17:23.947Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'faça um resumo do conteudo de banco de dados para estudar para a prova'"}
+{"ts": "2026-05-24T12:17:30.281Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: Para te ajudar a resumir o conteúdo do banco de dados para estudar para a prova, preciso de mais informações. Qual é o tema da prova? Qual o banco de dados específico que você está usando (e.g., um cu"}
+{"ts": "2026-05-24T12:17:30.282Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: buscar_material_rag({'pergunta': 'Resumo do conteúdo de Introdução à Engenharia de Software para a prova'})"}
+{"ts": "2026-05-24T12:17:44.020Z", "level": "INFO", "logger": "jarvis", "message": "Índice carregado: 135 vetores"}
+{"ts": "2026-05-24T12:17:44.021Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-24T12:17:48.589Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG: 4 chunks recuperados para 'Resumo do conteúdo de Introdução à Engenharia de Software pa...'"}
+{"ts": "2026-05-24T12:17:55.196Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG resposta gerada (950 chars)"}
+{"ts": "2026-05-24T12:17:55.198Z", "level": "INFO", "logger": "jarvis", "message": "[TOOL] buscar_material_rag", "tool": "buscar_material_rag", "input": {"pergunta": "Resumo do conteúdo de Introdução à Engenharia de Software para a prova"}, "output": "Com base nos trechos fornecidos, aqui está um resumo do conteúdo de Introdução à Engenharia de Software:\n\n**1.1 Modelos de Processo:**\n\n*   **Modelo Cascata (Waterfall):** Fases sequenciais (Requisitos → Design → Implementação → Testes → Manutenção). Vantagem: documentação clara. Desvantagem: inflexível a mudanças (engenharia\\_de\\_software.txt).\n*   **Modelo Incremental:** O sistema é desenvolvido em incrementos, permitindo entregas parciais e feedback antecipado (engenharia\\_de\\_software.txt).\n*   **Modelo Espiral:** Combina prototipagem e cascata com ênfase em análise de risco em cada ciclo (engenharia\\_de\\_software.txt).\n\n**1.2 Metodologias Ágeis:**\n\n*   Valorizam: indivíduos e interações, software funcionando, colaboração com o cliente e responder a mudanças (engenharia\\_de\\_software.txt).\n*   **Scrum:** Utiliza *Sprint* (ciclos de 1-4 semanas) e *Product Backlog* (lista priorizada de funcionalidades) (engenharia\\_de\\_software.txt)."}
+{"ts": "2026-05-24T12:18:01.656Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta final: 871 chars"}
+{"ts": "2026-05-24T12:23:25.527Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: banco_de_dados.txt (5282 chars)"}
+{"ts": "2026-05-24T12:23:25.528Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: computacao_em_nuvem.txt (5994 chars)"}
+{"ts": "2026-05-24T12:23:25.530Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: desenvolvimento_web.txt (6411 chars)"}
+{"ts": "2026-05-24T12:23:25.531Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: engenharia_de_software.txt (5973 chars)"}
+{"ts": "2026-05-24T12:23:25.533Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: estruturas_de_dados.txt (5080 chars)"}
+{"ts": "2026-05-24T12:23:25.535Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: introducao_ia.txt (4531 chars)"}
+{"ts": "2026-05-24T12:23:25.536Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: machine_learning.txt (7079 chars)"}
+{"ts": "2026-05-24T12:23:25.537Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: programacao_orientada_objetos.txt (5789 chars)"}
+{"ts": "2026-05-24T12:23:25.539Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: redes_de_computadores.txt (4287 chars)"}
+{"ts": "2026-05-24T12:23:25.540Z", "level": "INFO", "logger": "jarvis", "message": "Documento carregado: sistemas_operacionais.txt (5718 chars)"}
+{"ts": "2026-05-24T12:23:25.540Z", "level": "INFO", "logger": "jarvis", "message": "Total de documentos carregados: 10"}
+{"ts": "2026-05-24T12:23:25.545Z", "level": "INFO", "logger": "jarvis", "message": "Total de chunks gerados: 135"}
+{"ts": "2026-05-24T12:23:25.546Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-24T12:23:29.828Z", "level": "INFO", "logger": "jarvis", "message": "Gerando embeddings para 135 chunks..."}
+{"ts": "2026-05-24T12:23:38.722Z", "level": "INFO", "logger": "jarvis", "message": "Índice FAISS salvo em: C:\\Users\\ESTER\\Documents\\Ester\\faculdade\\2026\\Inteligencia artificial\\Projeto Jarvis\\data\\embeddings\\faiss.index"}
+{"ts": "2026-05-24T12:23:56.970Z", "level": "INFO", "logger": "jarvis", "message": "Índice RAG encontrado — pulando indexação."}
+{"ts": "2026-05-24T12:24:12.089Z", "level": "INFO", "logger": "jarvis", "message": "Dispatch: 'faça um resumo do conteudo de banco de dados'"}
+{"ts": "2026-05-24T12:24:14.360Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta bruta: ```json\n{\"ferramenta\": \"buscar_material_rag\", \"argumentos\": {\"pergunta\": \"banco de dados\"}}\n```\n"}
+{"ts": "2026-05-24T12:24:14.361Z", "level": "INFO", "logger": "jarvis", "message": "LLM escolheu ferramenta: buscar_material_rag({'pergunta': 'banco de dados'})"}
+{"ts": "2026-05-24T12:24:20.670Z", "level": "INFO", "logger": "jarvis", "message": "Índice carregado: 135 vetores"}
+{"ts": "2026-05-24T12:24:20.670Z", "level": "INFO", "logger": "jarvis", "message": "Carregando modelo de embeddings: all-MiniLM-L6-v2"}
+{"ts": "2026-05-24T12:24:24.933Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG: 8 chunks recuperados para 'banco de dados...'"}
+{"ts": "2026-05-24T12:24:33.965Z", "level": "DEBUG", "logger": "jarvis", "message": "RAG resposta gerada (1293 chars)"}
+{"ts": "2026-05-24T12:24:33.966Z", "level": "INFO", "logger": "jarvis", "message": "[TOOL] buscar_material_rag", "tool": "buscar_material_rag", "input": {"pergunta": "banco de dados"}, "output": "**Conceitos Básicos**\n\nUm banco de dados é uma coleção organizada de dados relacionados, gerenciada por um SGBD (Sistema Gerenciador de Banco de Dados). O SGBD fornece mecanismos para armazenar, recuperar, atualizar e gerenciar dados com segurança e eficiência.\n\n**Vantagens do SGBD:**\n\n*   Redução de redundância e inconsistência\n*   Compartilhamento de dados\n*   Controle de acesso e segurança\n*   Backup\n\n**Modelos de Dados**\n\n*   Relacional: dados em tabelas com linhas e colunas (MySQL, PostgreSQL, Oracle)\n*   Orientado a documentos: dados em JSON/BSON (MongoDB)\n*   Chave-valor: pares simples (Redis, DynamoDB)\n*   Grafos: nós e arestas (Neo4j)\n*   Colunar: otimizado para análise (Cassandra, HBase)\n\n**Índices**\n\nQuando usar índices:\n\n*   Colunas usadas frequentemente em WHERE, JOIN, ORDER BY\n*   Tabelas grandes com muitas consultas de leitura\n\nDesvantagens:\n\n*   Ocupam espaço em disco\n*   Tornam INSERT, UPDATE e DELETE mais lentos\n\n**Exemplo de Criação de Índices**\n\n```sql\n-- Criar índice simples\nCREATE INDEX idx_aluno_nome ON aluno(nome);\n\n-- Índice composto\nCREATE INDEX idx_matricula_periodo ON matricula(aluno_id, periodo);\n```\n\n**Explain e Otimização**\n\nO comando EXPLAIN mostra como o banco de dados executará uma consulta, revelando se usa índices ou faz full table scan."}
+{"ts": "2026-05-24T12:24:48.771Z", "level": "DEBUG", "logger": "jarvis", "message": "Resposta final: 2574 chars"}

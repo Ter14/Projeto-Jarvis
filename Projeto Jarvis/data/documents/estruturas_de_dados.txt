@@ -1,0 +1,125 @@
+ESTRUTURAS DE DADOS E ALGORITMOS
+Disciplina: Estruturas de Dados — Tecnologia da Informação
+
+=== CAPÍTULO 1: ARRAYS E LISTAS ===
+
+1.1 Arrays
+Um array é uma estrutura de dados linear que armazena elementos do mesmo tipo em posições contíguas de memória. O acesso a qualquer elemento é feito em tempo constante O(1) através do índice. A desvantagem é o tamanho fixo definido na criação.
+
+Operações básicas:
+  • Acesso por índice: O(1)
+  • Busca linear: O(n)
+  • Inserção no final: O(1) amortizado
+  • Inserção no meio: O(n) — requer deslocamento de elementos
+  • Remoção: O(n)
+
+1.2 Listas Encadeadas
+Uma lista encadeada é composta por nós, onde cada nó contém um dado e um ponteiro para o próximo nó. Não exige memória contígua, permitindo inserção e remoção eficientes no início.
+
+Tipos:
+  • Lista simplesmente encadeada: cada nó aponta para o próximo
+  • Lista duplamente encadeada: cada nó aponta para o próximo e o anterior
+  • Lista circular: o último nó aponta para o primeiro
+
+Complexidade:
+  • Acesso: O(n)
+  • Inserção no início: O(1)
+  • Inserção no final (com ponteiro tail): O(1)
+  • Busca: O(n)
+
+=== CAPÍTULO 2: PILHAS E FILAS ===
+
+2.1 Pilha (Stack)
+A pilha segue o princípio LIFO (Last In, First Out) — o último elemento inserido é o primeiro a ser removido. Operações principais: push (inserir) e pop (remover).
+
+Aplicações:
+  • Avaliação de expressões matemáticas
+  • Verificação de parênteses balanceados
+  • Histórico de navegação (botão voltar)
+  • Chamadas recursivas (call stack)
+
+2.2 Fila (Queue)
+A fila segue o princípio FIFO (First In, First Out) — o primeiro elemento inserido é o primeiro a ser removido. Operações: enqueue (inserir no final) e dequeue (remover do início).
+
+Variações:
+  • Fila de prioridade (Priority Queue): elementos com maior prioridade saem primeiro
+  • Deque (Double-ended Queue): inserção e remoção em ambas as extremidades
+
+=== CAPÍTULO 3: ÁRVORES ===
+
+3.1 Árvore Binária
+Uma árvore binária é uma estrutura hierárquica onde cada nó tem no máximo dois filhos (esquerdo e direito). O nó do topo é chamado de raiz. Nós sem filhos são chamados de folhas.
+
+Tipos de percurso:
+  • Pré-ordem (Pre-order): raiz → esquerda → direita
+  • Em-ordem (In-order): esquerda → raiz → direita (retorna ordenado em BST)
+  • Pós-ordem (Post-order): esquerda → direita → raiz
+
+3.2 Árvore Binária de Busca (BST)
+Na BST, para cada nó: todos os valores à esquerda são menores e todos à direita são maiores. Isso permite busca eficiente em O(log n) no caso médio.
+
+Problema: a árvore pode ficar desbalanceada (degenerada), tornando operações O(n).
+
+3.3 Árvores Balanceadas
+  • AVL: mantém diferença de altura entre subárvores ≤ 1 através de rotações
+  • Árvore Rubro-Negra: usada em implementações de mapas e conjuntos (std::map em C++)
+  • B-Tree: usada em sistemas de banco de dados e sistemas de arquivos
+
+=== CAPÍTULO 4: TABELAS HASH ===
+
+4.1 Conceito
+Uma tabela hash mapeia chaves para valores usando uma função hash que converte a chave em um índice do array. Permite acesso em O(1) no caso médio.
+
+Função hash ideal:
+  • Distribuição uniforme das chaves
+  • Computação rápida
+  • Minimização de colisões
+
+4.2 Tratamento de Colisões
+  • Encadeamento (Chaining): cada posição armazena uma lista encadeada
+  • Endereçamento aberto (Open Addressing): busca a próxima posição livre
+    - Linear probing: posição + 1, +2, +3...
+    - Quadratic probing: posição + 1², +2², +3²...
+    - Double hashing: usa segunda função hash
+
+4.3 Fator de Carga
+O fator de carga λ = n/m (n = elementos, m = tamanho da tabela). Quando λ > 0.75, a tabela é redimensionada (rehashing) para manter performance.
+
+=== CAPÍTULO 5: ALGORITMOS DE ORDENAÇÃO ===
+
+5.1 Bubble Sort
+Compara pares adjacentes e troca se necessário, repetindo até não haver trocas.
+Complexidade: O(n²) — ineficiente para grandes entradas.
+
+5.2 Merge Sort
+Divide o array recursivamente ao meio, ordena cada metade e faz merge.
+Complexidade: O(n log n) — eficiente e estável. Usa memória extra O(n).
+
+5.3 Quick Sort
+Escolhe um pivô, particiona o array (menores à esquerda, maiores à direita) e aplica recursivamente.
+Complexidade: O(n log n) médio, O(n²) pior caso. In-place e muito rápido na prática.
+
+5.4 Heap Sort
+Constrói um heap máximo e extrai o maior elemento repetidamente.
+Complexidade: O(n log n) — in-place mas não estável.
+
+=== CAPÍTULO 6: GRAFOS ===
+
+6.1 Definição
+Um grafo G = (V, E) é composto por vértices (V) e arestas (E). Pode ser:
+  • Dirigido (dígrafo): arestas têm direção
+  • Não dirigido: arestas são bidirecionais
+  • Ponderado: arestas têm peso
+
+6.2 Representações
+  • Matriz de adjacência: O(V²) espaço, O(1) para verificar aresta
+  • Lista de adjacência: O(V+E) espaço, eficiente para grafos esparsos
+
+6.3 Algoritmos de Busca
+  • BFS (Busca em Largura): usa fila, encontra caminho mais curto em grafos não ponderados
+  • DFS (Busca em Profundidade): usa pilha/recursão, útil para detectar ciclos
+
+6.4 Caminho Mínimo
+  • Dijkstra: grafos ponderados sem arestas negativas, O((V+E) log V)
+  • Bellman-Ford: suporta arestas negativas, O(VE)
+  • Floyd-Warshall: todos os pares, O(V³)

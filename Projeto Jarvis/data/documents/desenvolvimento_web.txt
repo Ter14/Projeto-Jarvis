@@ -1,0 +1,299 @@
+DESENVOLVIMENTO WEB
+Disciplina: Desenvolvimento Web — Tecnologia da Informação
+
+=== CAPÍTULO 1: HTML ===
+
+1.1 Estrutura Básica
+HTML (HyperText Markup Language) é a linguagem de marcação que define a estrutura do conteúdo web.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Página</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/sobre">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Título Principal</h1>
+        <p>Parágrafo de texto.</p>
+    </main>
+    <footer>Rodapé</footer>
+    <script src="app.js"></script>
+</body>
+</html>
+```
+
+1.2 Elementos Semânticos HTML5
+  • header, nav, main, section, article, aside, footer
+  • figure, figcaption, time, mark, details, summary
+
+1.3 Formulários
+```html
+<form action="/enviar" method="POST">
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email">
+
+    <select name="curso">
+        <option value="ti">Tecnologia da Informação</option>
+        <option value="ads">ADS</option>
+    </select>
+
+    <button type="submit">Enviar</button>
+</form>
+```
+
+=== CAPÍTULO 2: CSS ===
+
+2.1 Seletores e Especificidade
+```css
+/* Seletor de elemento */
+p { color: black; }
+
+/* Seletor de classe */
+.destaque { color: blue; }
+
+/* Seletor de ID */
+#cabecalho { background: gray; }
+
+/* Pseudo-classe */
+a:hover { text-decoration: underline; }
+
+/* Combinadores */
+div > p { }      /* filho direto */
+div p { }        /* descendente */
+h1 + p { }       /* irmão adjacente */
+```
+
+Especificidade (maior vence): ID > Class > Element
+
+2.2 Box Model
+Todo elemento HTML é uma caixa:
+  • content: conteúdo
+  • padding: espaço interno
+  • border: borda
+  • margin: espaço externo
+
+```css
+box-sizing: border-box; /* width inclui padding e border */
+```
+
+2.3 Flexbox
+```css
+.container {
+    display: flex;
+    flex-direction: row;        /* row | column */
+    justify-content: center;    /* alinha no eixo principal */
+    align-items: center;        /* alinha no eixo cruzado */
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.item {
+    flex: 1;    /* grow | shrink | basis */
+}
+```
+
+2.4 CSS Grid
+```css
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+}
+
+.item-destaque {
+    grid-column: span 2;   /* ocupa 2 colunas */
+}
+```
+
+2.5 Responsividade e Media Queries
+```css
+/* Mobile first */
+.container { width: 100%; }
+
+@media (min-width: 768px) {
+    .container { width: 750px; }
+}
+
+@media (min-width: 1200px) {
+    .container { width: 1140px; }
+}
+```
+
+=== CAPÍTULO 3: JAVASCRIPT ===
+
+3.1 Fundamentos
+```javascript
+// Variáveis
+const nome = "João";     // imutável
+let idade = 20;          // mutável
+var antigo = true;       // escopo de função (evitar)
+
+// Funções
+function somar(a, b) { return a + b; }
+const multiplicar = (a, b) => a * b;  // arrow function
+
+// Arrays
+const frutas = ["maçã", "banana", "laranja"];
+frutas.map(f => f.toUpperCase());
+frutas.filter(f => f.length > 5);
+frutas.reduce((acc, f) => acc + f, "");
+
+// Objetos
+const aluno = {
+    nome: "Ana",
+    nota: 9.5,
+    aprovado() { return this.nota >= 6; }
+};
+```
+
+3.2 Manipulação do DOM
+```javascript
+// Selecionar elementos
+const btn = document.getElementById("meuBtn");
+const itens = document.querySelectorAll(".item");
+
+// Modificar
+btn.textContent = "Clique aqui";
+btn.style.color = "red";
+btn.classList.add("ativo");
+
+// Eventos
+btn.addEventListener("click", (event) => {
+    console.log("Clicado!", event.target);
+});
+```
+
+3.3 Promises e Async/Await
+```javascript
+// Fetch API — requisição HTTP
+async function buscarDados(url) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Erro HTTP");
+        const dados = await response.json();
+        return dados;
+    } catch (erro) {
+        console.error("Falha:", erro);
+    }
+}
+
+// Uso
+buscarDados("https://api.exemplo.com/alunos")
+    .then(alunos => console.log(alunos));
+```
+
+=== CAPÍTULO 4: REACT ===
+
+4.1 Conceitos Fundamentais
+React é uma biblioteca JavaScript para construção de interfaces de usuário baseada em componentes.
+
+```jsx
+// Componente funcional
+function Saudacao({ nome, idade }) {
+    return (
+        <div className="card">
+            <h2>Olá, {nome}!</h2>
+            <p>Você tem {idade} anos.</p>
+        </div>
+    );
+}
+
+// Uso
+<Saudacao nome="Maria" idade={20} />
+```
+
+4.2 Hooks
+```jsx
+import { useState, useEffect } from 'react';
+
+function Contador() {
+    const [count, setCount] = useState(0);    // estado
+
+    useEffect(() => {
+        document.title = `Contagem: ${count}`;
+    }, [count]);   // executa quando count muda
+
+    return (
+        <button onClick={() => setCount(count + 1)}>
+            Cliques: {count}
+        </button>
+    );
+}
+```
+
+=== CAPÍTULO 5: BACK-END COM NODE.JS/PYTHON ===
+
+5.1 API REST com Express (Node.js)
+```javascript
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.get('/alunos', (req, res) => {
+    res.json({ alunos: [] });
+});
+
+app.post('/alunos', (req, res) => {
+    const { nome, email } = req.body;
+    res.status(201).json({ id: 1, nome, email });
+});
+
+app.listen(3000);
+```
+
+5.2 API REST com Flask (Python)
+```python
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+
+@app.route('/alunos', methods=['GET'])
+def listar_alunos():
+    return jsonify({"alunos": []})
+
+@app.route('/alunos', methods=['POST'])
+def criar_aluno():
+    dados = request.get_json()
+    return jsonify(dados), 201
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+=== CAPÍTULO 6: DEPLOY E INFRAESTRUTURA ===
+
+6.1 Docker
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["python", "app.py"]
+```
+
+6.2 Plataformas de Deploy
+  • Vercel/Netlify: front-end estático e serverless
+  • Heroku/Railway: aplicações back-end simples
+  • AWS/GCP/Azure: soluções empresariais completas
+  • GitHub Pages: sites estáticos gratuitos
+
+6.3 CI/CD
+Integração e entrega contínua automatiza testes e deploy.
+GitHub Actions, GitLab CI, Jenkins são ferramentas populares.

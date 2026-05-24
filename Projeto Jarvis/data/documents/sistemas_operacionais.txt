@@ -1,0 +1,163 @@
+SISTEMAS OPERACIONAIS
+Disciplina: Sistemas Operacionais — Tecnologia da Informação
+
+=== CAPÍTULO 1: CONCEITOS FUNDAMENTAIS ===
+
+1.1 O que é um Sistema Operacional?
+O Sistema Operacional (SO) é o software fundamental que gerencia os recursos de hardware e fornece serviços para os programas de aplicação. Atua como intermediário entre o usuário e o hardware.
+
+Funções principais:
+  • Gerenciamento de processos
+  • Gerenciamento de memória
+  • Gerenciamento do sistema de arquivos
+  • Gerenciamento de dispositivos de entrada/saída
+  • Segurança e controle de acesso
+
+1.2 Tipos de Sistemas Operacionais
+  • Monoprogramado: executa um processo por vez (MS-DOS)
+  • Multiprogramado: vários processos na memória simultaneamente
+  • Multitarefa (Time-sharing): alterna rapidamente entre processos
+  • Multiprocessador: usa múltiplos CPUs
+  • Tempo real (RTOS): garante resposta em tempo determinístico
+
+=== CAPÍTULO 2: PROCESSOS E THREADS ===
+
+2.1 Processo
+Um processo é um programa em execução. Inclui: código, dados, pilha, heap e contexto de execução (registradores, PC).
+
+Estados de um processo:
+  • Novo: sendo criado
+  • Pronto: aguardando CPU
+  • Executando: usando a CPU
+  • Bloqueado: aguardando evento (I/O)
+  • Terminado: concluiu execução
+
+PCB (Process Control Block): estrutura que armazena todas as informações do processo no SO.
+
+2.2 Threads
+Thread é a unidade básica de utilização da CPU dentro de um processo. Múltiplas threads compartilham o espaço de endereçamento do processo (código, dados, heap), mas têm pilhas individuais.
+
+Vantagens:
+  • Criação mais rápida que processos
+  • Comunicação mais eficiente (memória compartilhada)
+  • Melhor aproveitamento de múltiplos núcleos
+
+2.3 Escalonamento de Processos
+O escalonador (scheduler) decide qual processo usa a CPU.
+
+Algoritmos:
+  • FIFO/FCFS: primeiro a chegar, primeiro a ser atendido
+  • SJF (Shortest Job First): menor tempo de execução primeiro
+  • Round Robin: cada processo recebe um quantum de tempo
+  • Prioridade: processos com maior prioridade executam primeiro
+  • Multilevel Queue: filas separadas por prioridade
+
+=== CAPÍTULO 3: SINCRONIZAÇÃO E CONCORRÊNCIA ===
+
+3.1 Problema da Seção Crítica
+Quando múltiplos processos acessam recursos compartilhados, podem ocorrer condições de corrida (race conditions).
+
+Requisitos para solução:
+  • Exclusão mútua: apenas um processo na seção crítica por vez
+  • Progresso: se nenhum processo está na seção crítica, um deve poder entrar
+  • Espera limitada: nenhum processo espera indefinidamente
+
+3.2 Mecanismos de Sincronização
+
+Mutex (Mutual Exclusion):
+Lock binário — garante acesso exclusivo.
+```
+lock(mutex)
+  // seção crítica
+unlock(mutex)
+```
+
+Semáforo:
+Variável inteira com operações atômicas wait (P) e signal (V).
+  • Semáforo binário: equivalente ao mutex
+  • Semáforo contado: controla acesso a N recursos
+
+Monitor:
+Construção de alto nível que encapsula dados e procedimentos com exclusão mútua automática.
+
+3.3 Deadlock
+Deadlock ocorre quando processos ficam bloqueados esperando recursos que outros processos possuem.
+
+Condições de Coffman (todas devem ocorrer simultaneamente):
+  1. Exclusão mútua
+  2. Posse e espera
+  3. Sem preempção
+  4. Espera circular
+
+Estratégias:
+  • Prevenção: eliminar uma das condições de Coffman
+  • Detecção e recuperação: detectar e matar processos
+  • Evitação: Algoritmo do Banqueiro
+
+=== CAPÍTULO 4: GERENCIAMENTO DE MEMÓRIA ===
+
+4.1 Técnicas de Alocação
+
+Particionamento fixo: memória dividida em partições de tamanho fixo. Sofre de fragmentação interna.
+
+Particionamento dinâmico: partições criadas conforme necessidade. Sofre de fragmentação externa.
+
+4.2 Memória Virtual
+Permite que processos usem mais memória do que a disponível fisicamente, usando o disco como extensão da RAM.
+
+Paginação:
+  • Memória dividida em páginas de tamanho fixo (ex: 4KB)
+  • Mapeamento via tabela de páginas (virtual → físico)
+  • Page fault: página não está na RAM, deve ser carregada do disco
+
+Segmentação:
+  • Memória dividida em segmentos de tamanho variável (código, dados, pilha)
+  • Mais próximo da visão do programador
+
+4.3 Algoritmos de Substituição de Páginas
+  • FIFO: remove a página mais antiga
+  • LRU (Least Recently Used): remove a menos usada recentemente
+  • Ótimo: remove a que será usada mais tarde no futuro (teórico)
+  • Clock: aproximação eficiente do LRU
+
+=== CAPÍTULO 5: SISTEMA DE ARQUIVOS ===
+
+5.1 Conceitos
+  • Arquivo: conjunto de bytes com nome e metadados
+  • Diretório: estrutura que organiza arquivos hierarquicamente
+  • Inode: estrutura que armazena metadados do arquivo (Unix)
+  • Permissões: leitura (r), escrita (w), execução (x) para owner, group, others
+
+5.2 Sistemas de Arquivos Comuns
+  • FAT32: simples, compatível, limite de 4GB por arquivo
+  • NTFS: Windows, journaling, permissões, compressão
+  • ext4: Linux, journaling, grande capacidade
+  • APFS: Apple, otimizado para SSD, criptografia nativa
+
+5.3 Journaling
+Técnica que registra operações antes de executá-las, permitindo recuperação após falhas sem corrupção de dados.
+
+=== CAPÍTULO 6: COMANDOS LINUX ESSENCIAIS ===
+
+Navegação:
+  ls -la          # listar arquivos com detalhes
+  cd /caminho     # mudar diretório
+  pwd             # diretório atual
+  find / -name arquivo  # buscar arquivo
+
+Processos:
+  ps aux          # listar processos
+  top / htop      # monitor de processos
+  kill -9 PID     # encerrar processo
+  nice / renice   # alterar prioridade
+
+Permissões:
+  chmod 755 arquivo   # rwxr-xr-x
+  chown user:group arquivo
+  sudo comando    # executar como root
+
+Rede:
+  ifconfig / ip addr  # configuração de rede
+  ping host           # testar conectividade
+  netstat -tuln       # portas abertas
+  ss -tuln            # alternativa moderna ao netstat

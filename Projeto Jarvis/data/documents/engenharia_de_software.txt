@@ -1,0 +1,183 @@
+ENGENHARIA DE SOFTWARE
+Disciplina: Engenharia de Software — Tecnologia da Informação
+
+=== CAPÍTULO 1: PROCESSOS DE SOFTWARE ===
+
+1.1 Modelos de Processo
+
+Modelo Cascata (Waterfall):
+Fases sequenciais: Requisitos → Design → Implementação → Testes → Manutenção.
+Vantagem: documentação clara. Desvantagem: inflexível a mudanças.
+
+Modelo Incremental:
+O sistema é desenvolvido em incrementos, cada um adicionando funcionalidade.
+Permite entregas parciais e feedback antecipado.
+
+Modelo Espiral:
+Combina prototipagem e cascata com ênfase em análise de risco em cada ciclo.
+
+1.2 Metodologias Ágeis
+Baseadas no Manifesto Ágil (2001), valorizam:
+  • Indivíduos e interações > processos e ferramentas
+  • Software funcionando > documentação abrangente
+  • Colaboração com o cliente > negociação de contratos
+  • Responder a mudanças > seguir um plano
+
+Scrum:
+  • Sprint: ciclo de 1-4 semanas
+  • Product Backlog: lista priorizada de funcionalidades
+  • Sprint Backlog: tarefas do sprint atual
+  • Daily Scrum: reunião diária de 15 minutos
+  • Papéis: Product Owner, Scrum Master, Dev Team
+  • Cerimônias: Planning, Review, Retrospective
+
+Kanban:
+  • Visualização do fluxo de trabalho em colunas (To Do, Doing, Done)
+  • Limite de WIP (Work In Progress)
+  • Foco em fluxo contínuo
+
+=== CAPÍTULO 2: PADRÕES DE PROJETO (DESIGN PATTERNS) ===
+
+2.1 Padrões Criacionais
+
+Singleton:
+Garante que uma classe tenha apenas uma instância e fornece ponto de acesso global.
+```python
+class Singleton:
+    _instance = None
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+```
+
+Factory Method:
+Define interface para criar objetos, deixando subclasses decidirem qual classe instanciar.
+
+Builder:
+Separa a construção de um objeto complexo de sua representação.
+
+2.2 Padrões Estruturais
+
+Adapter:
+Converte a interface de uma classe em outra esperada pelo cliente. Permite compatibilidade entre interfaces incompatíveis.
+
+Decorator:
+Adiciona responsabilidades a um objeto dinamicamente, sem alterar sua classe.
+
+Facade:
+Fornece interface simplificada para um subsistema complexo.
+
+2.3 Padrões Comportamentais
+
+Observer:
+Define dependência um-para-muitos: quando um objeto muda, seus dependentes são notificados automaticamente.
+Usado em: eventos de UI, pub/sub, MVC (Model notifica View).
+
+Strategy:
+Define família de algoritmos, encapsula cada um e os torna intercambiáveis.
+```python
+class Ordenador:
+    def __init__(self, strategy):
+        self.strategy = strategy
+    def ordenar(self, lista):
+        return self.strategy.ordenar(lista)
+```
+
+Command:
+Encapsula uma solicitação como objeto, permitindo parametrizar clientes com diferentes solicitações, filas e log de operações.
+
+=== CAPÍTULO 3: PRINCÍPIOS SOLID ===
+
+S — Single Responsibility Principle:
+Uma classe deve ter apenas um motivo para mudar. Cada classe tem uma única responsabilidade.
+
+O — Open/Closed Principle:
+Software deve ser aberto para extensão mas fechado para modificação. Use herança e interfaces.
+
+L — Liskov Substitution Principle:
+Subtipos devem ser substituíveis por seus tipos base sem alterar a corretude do programa.
+
+I — Interface Segregation Principle:
+Clientes não devem ser forçados a depender de interfaces que não usam. Prefira interfaces pequenas e específicas.
+
+D — Dependency Inversion Principle:
+Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de abstrações.
+
+=== CAPÍTULO 4: TESTES DE SOFTWARE ===
+
+4.1 Tipos de Testes
+
+Teste Unitário:
+Testa unidades individuais (funções, métodos) de forma isolada.
+Ferramentas: pytest (Python), JUnit (Java), Jest (JavaScript).
+
+Teste de Integração:
+Testa a interação entre módulos ou componentes.
+
+Teste de Sistema:
+Testa o sistema completo contra os requisitos.
+
+Teste de Aceitação:
+Valida se o sistema atende às necessidades do usuário (UAT).
+
+4.2 TDD (Test-Driven Development)
+Ciclo Red-Green-Refactor:
+  1. Red: escreva um teste que falha
+  2. Green: escreva o mínimo de código para passar
+  3. Refactor: melhore o código mantendo os testes passando
+
+4.3 Cobertura de Código
+Mede qual porcentagem do código é executada pelos testes.
+Tipos: cobertura de linhas, branches, funções, condições.
+Meta comum: ≥ 80% de cobertura.
+
+=== CAPÍTULO 5: CONTROLE DE VERSÃO ===
+
+5.1 Git — Conceitos Fundamentais
+  • Repository: armazena histórico completo do projeto
+  • Commit: snapshot do estado do projeto
+  • Branch: linha independente de desenvolvimento
+  • Merge: integra mudanças de uma branch em outra
+  • Pull Request/Merge Request: proposta de integração de código
+
+5.2 Fluxos de Trabalho
+
+Git Flow:
+  • main: código de produção
+  • develop: integração de features
+  • feature/*: novas funcionalidades
+  • release/*: preparação para release
+  • hotfix/*: correções urgentes em produção
+
+5.3 Comandos Essenciais
+```bash
+git init              # inicializa repositório
+git clone <url>       # clona repositório remoto
+git add .             # adiciona arquivos ao staging
+git commit -m "msg"   # cria commit
+git push origin main  # envia para remoto
+git pull              # atualiza do remoto
+git branch feature    # cria branch
+git checkout feature  # muda para branch
+git merge feature     # integra branch
+```
+
+=== CAPÍTULO 6: ARQUITETURA DE SOFTWARE ===
+
+6.1 Arquitetura em Camadas (N-tier)
+  • Apresentação: interface com usuário
+  • Negócio: regras e lógica da aplicação
+  • Dados: acesso e persistência
+
+6.2 Microsserviços
+Sistema dividido em serviços independentes, cada um responsável por uma funcionalidade específica.
+Vantagens: escalabilidade independente, tecnologias diferentes por serviço, deploy independente.
+Desvantagens: complexidade de comunicação, monitoramento distribuído.
+
+6.3 API REST
+Princípios REST:
+  • Stateless: cada requisição contém toda informação necessária
+  • Recursos identificados por URLs
+  • Uso correto dos verbos HTTP (GET, POST, PUT, DELETE)
+  • Respostas com código de status adequado (200, 201, 404, 500)

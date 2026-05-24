@@ -1,0 +1,171 @@
+BANCO DE DADOS
+Disciplina: Banco de Dados — Tecnologia da Informação
+
+=== CAPÍTULO 1: FUNDAMENTOS ===
+
+1.1 Conceitos Básicos
+Um banco de dados é uma coleção organizada de dados relacionados, gerenciada por um SGBD (Sistema Gerenciador de Banco de Dados). O SGBD fornece mecanismos para armazenar, recuperar, atualizar e gerenciar dados com segurança e eficiência.
+
+Vantagens do SGBD:
+  • Redução de redundância e inconsistência
+  • Compartilhamento de dados
+  • Controle de acesso e segurança
+  • Backup e recuperação
+  • Integridade dos dados
+
+1.2 Modelos de Dados
+  • Relacional: dados em tabelas com linhas e colunas (MySQL, PostgreSQL, Oracle)
+  • Orientado a documentos: dados em JSON/BSON (MongoDB)
+  • Chave-valor: pares simples (Redis, DynamoDB)
+  • Grafos: nós e arestas (Neo4j)
+  • Colunar: otimizado para análise (Cassandra, HBase)
+
+=== CAPÍTULO 2: MODELO RELACIONAL ===
+
+2.1 Conceitos
+  • Tabela (Relação): estrutura bidimensional com linhas e colunas
+  • Tupla (Linha): um registro na tabela
+  • Atributo (Coluna): característica da entidade
+  • Domínio: conjunto de valores válidos para um atributo
+  • Chave primária (PK): identifica unicamente cada tupla
+  • Chave estrangeira (FK): referencia a PK de outra tabela
+
+2.2 Restrições de Integridade
+  • Integridade de entidade: PK não pode ser NULL
+  • Integridade referencial: FK deve referenciar PK existente ou ser NULL
+  • Integridade de domínio: valores devem pertencer ao domínio definido
+
+=== CAPÍTULO 3: SQL ===
+
+3.1 DDL (Data Definition Language)
+```sql
+-- Criar tabela
+CREATE TABLE aluno (
+    id        INT PRIMARY KEY AUTO_INCREMENT,
+    nome      VARCHAR(100) NOT NULL,
+    email     VARCHAR(100) UNIQUE,
+    matricula CHAR(8),
+    curso_id  INT,
+    FOREIGN KEY (curso_id) REFERENCES curso(id)
+);
+
+-- Alterar tabela
+ALTER TABLE aluno ADD COLUMN data_nascimento DATE;
+
+-- Remover tabela
+DROP TABLE aluno;
+```
+
+3.2 DML (Data Manipulation Language)
+```sql
+-- Inserir
+INSERT INTO aluno (nome, email, matricula) VALUES ('Ana Silva', 'ana@email.com', '20240001');
+
+-- Consultar
+SELECT nome, email FROM aluno WHERE curso_id = 1 ORDER BY nome;
+
+-- Atualizar
+UPDATE aluno SET email = 'novo@email.com' WHERE id = 1;
+
+-- Remover
+DELETE FROM aluno WHERE id = 1;
+```
+
+3.3 Joins
+```sql
+-- INNER JOIN: apenas registros com correspondência em ambas as tabelas
+SELECT a.nome, c.nome AS curso
+FROM aluno a
+INNER JOIN curso c ON a.curso_id = c.id;
+
+-- LEFT JOIN: todos os registros da tabela esquerda
+SELECT a.nome, c.nome AS curso
+FROM aluno a
+LEFT JOIN curso c ON a.curso_id = c.id;
+```
+
+3.4 Funções de Agregação
+```sql
+SELECT curso_id,
+       COUNT(*) AS total_alunos,
+       AVG(nota) AS media,
+       MAX(nota) AS maior_nota,
+       MIN(nota) AS menor_nota
+FROM matricula
+GROUP BY curso_id
+HAVING COUNT(*) > 10;
+```
+
+=== CAPÍTULO 4: NORMALIZAÇÃO ===
+
+4.1 Objetivo
+Normalização é o processo de organizar as tabelas para reduzir redundância e dependências problemáticas, facilitando a manutenção e garantindo integridade.
+
+4.2 Formas Normais
+
+Primeira Forma Normal (1FN):
+  • Todos os atributos devem ser atômicos (indivisíveis)
+  • Não pode haver grupos repetitivos
+  • Exemplo de violação: coluna "telefones" com múltiplos valores
+
+Segunda Forma Normal (2FN):
+  • Estar na 1FN
+  • Todo atributo não-chave deve depender da chave primária completa
+  • Elimina dependências parciais (relevante para chaves compostas)
+
+Terceira Forma Normal (3FN):
+  • Estar na 2FN
+  • Nenhum atributo não-chave deve depender de outro atributo não-chave
+  • Elimina dependências transitivas
+  • Exemplo de violação: tabela com cidade e estado, onde estado depende de cidade
+
+Forma Normal de Boyce-Codd (BCNF):
+  • Versão mais rígida da 3FN
+  • Todo determinante deve ser uma superchave
+
+=== CAPÍTULO 5: ÍNDICES E PERFORMANCE ===
+
+5.1 Índices
+Índices são estruturas de dados auxiliares (geralmente B-Tree) que aceleram consultas.
+
+```sql
+-- Criar índice simples
+CREATE INDEX idx_aluno_nome ON aluno(nome);
+
+-- Índice composto
+CREATE INDEX idx_matricula_periodo ON matricula(aluno_id, periodo);
+```
+
+Quando usar índices:
+  • Colunas usadas frequentemente em WHERE, JOIN, ORDER BY
+  • Tabelas grandes com muitas consultas de leitura
+
+Desvantagens:
+  • Ocupam espaço em disco
+  • Tornam INSERT, UPDATE e DELETE mais lentos
+
+5.2 Explain e Otimização
+O comando EXPLAIN mostra como o banco de dados executará uma consulta, revelando se usa índices ou faz full table scan.
+
+=== CAPÍTULO 6: TRANSAÇÕES E ACID ===
+
+6.1 Propriedades ACID
+  • Atomicidade: a transação executa completamente ou não executa nada
+  • Consistência: o banco permanece em estado válido antes e após a transação
+  • Isolamento: transações concorrentes não interferem entre si
+  • Durabilidade: dados confirmados (committed) são persistidos permanentemente
+
+6.2 Controle de Transações
+```sql
+BEGIN TRANSACTION;
+    UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+    UPDATE conta SET saldo = saldo + 100 WHERE id = 2;
+COMMIT;  -- confirma as alterações
+-- ou ROLLBACK para desfazer
+```
+
+6.3 Níveis de Isolamento
+  • READ UNCOMMITTED: lê dados não confirmados (dirty read)
+  • READ COMMITTED: lê apenas dados confirmados
+  • REPEATABLE READ: garante leituras consistentes na mesma transação
+  • SERIALIZABLE: isolamento máximo, transações executam como se fossem sequenciais

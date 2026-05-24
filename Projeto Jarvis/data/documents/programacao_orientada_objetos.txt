@@ -1,0 +1,190 @@
+PROGRAMAÇÃO ORIENTADA A OBJETOS
+Disciplina: Programação Orientada a Objetos — Tecnologia da Informação
+
+=== CAPÍTULO 1: FUNDAMENTOS ===
+
+1.1 O que é POO?
+A Programação Orientada a Objetos (POO) é um paradigma que organiza o software em objetos que combinam dados (atributos) e comportamentos (métodos). Surgiu para modelar o mundo real de forma mais natural e facilitar a manutenção de sistemas complexos.
+
+Paradigmas comparados:
+  • Procedural: foco em funções e procedimentos sequenciais
+  • Funcional: foco em funções puras e imutabilidade
+  • Orientado a objetos: foco em objetos e suas interações
+
+1.2 Classe e Objeto
+  • Classe: molde/blueprint que define atributos e métodos
+  • Objeto: instância de uma classe (entidade concreta)
+
+```python
+class Aluno:
+    def __init__(self, nome, matricula):
+        self.nome      = nome       # atributo
+        self.matricula = matricula  # atributo
+        self.notas     = []
+
+    def adicionar_nota(self, nota):   # método
+        self.notas.append(nota)
+
+    def calcular_media(self):         # método
+        if not self.notas:
+            return 0
+        return sum(self.notas) / len(self.notas)
+
+# Criando objetos (instâncias)
+aluno1 = Aluno("Maria", "2024001")
+aluno1.adicionar_nota(8.5)
+aluno1.adicionar_nota(9.0)
+print(aluno1.calcular_media())  # 8.75
+```
+
+=== CAPÍTULO 2: OS QUATRO PILARES DA POO ===
+
+2.1 Encapsulamento
+Encapsulamento é o princípio de ocultar os detalhes internos de um objeto, expondo apenas o necessário através de uma interface pública. Protege os dados de acesso e modificação indevidos.
+
+```python
+class ContaBancaria:
+    def __init__(self, titular, saldo_inicial=0):
+        self.titular  = titular
+        self.__saldo  = saldo_inicial  # atributo privado (__)
+
+    def depositar(self, valor):
+        if valor > 0:
+            self.__saldo += valor
+
+    def sacar(self, valor):
+        if 0 < valor <= self.__saldo:
+            self.__saldo -= valor
+            return True
+        return False
+
+    @property
+    def saldo(self):    # getter
+        return self.__saldo
+```
+
+2.2 Herança
+Herança permite que uma classe (filha/subclasse) herde atributos e métodos de outra classe (pai/superclasse), promovendo reutilização de código.
+
+```python
+class Animal:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def fazer_som(self):
+        return "..."
+
+class Cachorro(Animal):    # Cachorro herda de Animal
+    def fazer_som(self):   # sobrescreve o método
+        return "Au au!"
+
+class Gato(Animal):
+    def fazer_som(self):
+        return "Miau!"
+
+dog = Cachorro("Rex")
+print(dog.fazer_som())    # Au au!
+print(dog.nome)           # Rex (herdado)
+```
+
+Tipos de herança:
+  • Simples: uma classe pai
+  • Múltipla: várias classes pai (Python suporta, Java não)
+  • Multinível: cadeia de herança (A → B → C)
+
+2.3 Polimorfismo
+Polimorfismo permite que objetos de classes diferentes respondam ao mesmo método de formas distintas. "Muitas formas" para a mesma interface.
+
+```python
+animais = [Cachorro("Rex"), Gato("Mimi"), Cachorro("Bolt")]
+
+for animal in animais:
+    print(f"{animal.nome}: {animal.fazer_som()}")
+# Rex: Au au!
+# Mimi: Miau!
+# Bolt: Au au!
+```
+
+Tipos:
+  • Sobrescrita (Override): subclasse redefine método da superclasse
+  • Sobrecarga (Overload): mesmo nome, parâmetros diferentes (limitado em Python)
+  • Duck Typing (Python): "se anda como pato e grasna como pato, é um pato"
+
+2.4 Abstração
+Abstração é o processo de identificar características essenciais de um objeto, ignorando detalhes irrelevantes para o contexto. Classes abstratas definem interfaces sem implementação completa.
+
+```python
+from abc import ABC, abstractmethod
+
+class Forma(ABC):       # classe abstrata
+    @abstractmethod
+    def area(self):     # método abstrato
+        pass
+
+    @abstractmethod
+    def perimetro(self):
+        pass
+
+class Circulo(Forma):
+    def __init__(self, raio):
+        self.raio = raio
+
+    def area(self):
+        return 3.14159 * self.raio ** 2
+
+    def perimetro(self):
+        return 2 * 3.14159 * self.raio
+```
+
+=== CAPÍTULO 3: RELACIONAMENTOS ENTRE CLASSES ===
+
+3.1 Associação
+Relacionamento genérico entre classes. Um objeto usa outro.
+
+3.2 Agregação
+Relacionamento "tem-um" onde a parte pode existir independentemente do todo.
+Ex: Departamento tem Professores (professor existe sem o departamento).
+
+3.3 Composição
+Relacionamento "tem-um" onde a parte não existe sem o todo.
+Ex: Casa tem Cômodos (cômodo não existe sem a casa).
+
+3.4 Dependência
+Uma classe usa outra temporariamente (como parâmetro de método).
+
+=== CAPÍTULO 4: INTERFACES E CLASSES ABSTRATAS ===
+
+4.1 Interface
+Define um contrato: lista de métodos que uma classe deve implementar.
+Em Python, usa-se ABC (Abstract Base Class) para simular interfaces.
+
+4.2 Diferença entre Interface e Classe Abstrata
+  • Interface: apenas assinaturas de métodos, sem implementação
+  • Classe Abstrata: pode ter métodos implementados e abstratos
+
+=== CAPÍTULO 5: BOAS PRÁTICAS ===
+
+5.1 Coesão e Acoplamento
+  • Alta coesão: classe tem responsabilidade única e bem definida (bom)
+  • Baixo acoplamento: classes dependem minimamente umas das outras (bom)
+
+5.2 Composição vs Herança
+Prefira composição à herança quando:
+  • A relação não é claramente "é-um"
+  • Precisa de flexibilidade para trocar comportamentos em runtime
+  • A hierarquia ficaria muito profunda
+
+5.3 Lei de Demeter
+Um objeto deve conhecer apenas seus colaboradores imediatos. Evite: objeto.metodo1().metodo2().metodo3()
+
+=== CAPÍTULO 6: UML ===
+
+6.1 Diagrama de Classes
+Representa classes, atributos, métodos e relacionamentos.
+Notação: + público, - privado, # protegido
+
+6.2 Diagrama de Sequência
+Representa a interação entre objetos ao longo do tempo.
+
+6.3 Diagrama de Casos de Uso
+Representa as funcionalidades do sistema do ponto de vista do usuário.

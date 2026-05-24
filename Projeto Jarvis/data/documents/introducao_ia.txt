@@ -1,0 +1,86 @@
+INTRODUÇÃO À INTELIGÊNCIA ARTIFICIAL
+Disciplina: Inteligência Artificial — Prof. Dr. João Silva
+
+=== CAPÍTULO 1: FUNDAMENTOS ===
+
+1.1 O que é Inteligência Artificial?
+Inteligência Artificial (IA) é o campo da ciência da computação dedicado ao desenvolvimento de
+sistemas capazes de realizar tarefas que normalmente requerem inteligência humana. Isso inclui
+raciocínio, aprendizagem, percepção, tomada de decisão e compreensão de linguagem natural.
+
+1.2 Aprendizado de Máquina (Machine Learning)
+Machine Learning é um subcampo da IA que permite que sistemas aprendam automaticamente a partir
+de dados, melhorando sua performance sem serem explicitamente programados para cada tarefa.
+
+Os principais paradigmas de aprendizado são:
+  • Aprendizado Supervisionado: O modelo aprende a partir de pares (entrada, saída) rotulados.
+    Exemplos: regressão linear, regressão logística, SVM, redes neurais.
+  • Aprendizado Não Supervisionado: O modelo encontra padrões em dados sem rótulos.
+    Exemplos: K-means, DBSCAN, autoencoders, PCA.
+  • Aprendizado por Reforço: O agente aprende interagindo com o ambiente e recebendo recompensas.
+    Exemplos: Q-Learning, Deep Q-Network (DQN), PPO.
+
+=== CAPÍTULO 2: REDES NEURAIS ===
+
+2.1 Perceptron
+O Perceptron é o modelo mais básico de neurônio artificial, proposto por Frank Rosenblatt em 1958.
+Ele recebe entradas numéricas, aplica pesos, soma os valores e passa por uma função de ativação
+para gerar a saída. Um único perceptron só consegue classificar dados linearmente separáveis.
+
+2.2 Redes Neurais Profundas (Deep Learning)
+Redes Neurais Profundas (Deep Neural Networks) são compostas por múltiplas camadas ocultas entre
+a entrada e a saída. Cada camada aprende representações progressivamente mais abstratas dos dados.
+A função de ativação ReLU (Rectified Linear Unit) é a mais utilizada nas camadas ocultas por
+evitar o problema de gradientes que desaparecem.
+
+2.3 Retropropagação (Backpropagation)
+O algoritmo de backpropagation calcula o gradiente da função de perda em relação a cada peso da
+rede, usando a regra da cadeia do cálculo diferencial. Esses gradientes são usados pelo otimizador
+(ex: SGD, Adam) para ajustar os pesos na direção que minimiza o erro.
+
+2.4 Redes Neurais Convolucionais (CNN)
+CNNs são especializadas para processamento de imagens. Utilizam operações de convolução para
+extrair características locais (bordas, texturas, formas) de forma hierárquica. Os componentes
+principais são: camadas convolucionais, funções de ativação ReLU e camadas de pooling.
+
+=== CAPÍTULO 3: REGRESSÃO LOGÍSTICA ===
+
+3.1 Definição
+A Regressão Logística é um algoritmo de classificação binária (ou multiclasse com extensões).
+Apesar do nome, é um classificador, não um regressor. Ela modela a probabilidade de uma amostra
+pertencer a uma classe usando a função sigmoide (logística):
+
+    σ(z) = 1 / (1 + e^(-z))
+
+onde z = w·x + b (produto interno dos pesos pelo vetor de entrada, mais o bias).
+
+3.2 Treinamento
+O modelo é treinado minimizando a função de perda de entropia cruzada binária (Binary Cross-Entropy):
+
+    L = -[y·log(ŷ) + (1-y)·log(1-ŷ)]
+
+Os pesos são atualizados via gradiente descendente. A Regressão Logística é eficiente, interpretável
+e serve de base para redes neurais mais complexas.
+
+3.3 Comparação com Regressão Linear
+  • Regressão Linear: saída contínua, minimiza MSE (erro quadrático médio)
+  • Regressão Logística: saída probabilística (0 a 1), minimiza entropia cruzada
+
+=== CAPÍTULO 4: PROCESSAMENTO DE LINGUAGEM NATURAL (PLN) ===
+
+4.1 Representação de Texto
+Textos precisam ser convertidos em vetores numéricos para serem processados por modelos de ML.
+Técnicas comuns:
+  • Bag of Words (BoW): conta a frequência de cada palavra, ignorando ordem.
+  • TF-IDF: pondera palavras pela frequência no documento e raridade no corpus.
+  • Word Embeddings (Word2Vec, GloVe): representações densas que capturam significado semântico.
+  • Transformers (BERT, GPT): representações contextuais de alta qualidade.
+
+4.2 Modelo Transformer
+O Transformer, introduzido em "Attention is All You Need" (Vaswani et al., 2017), revolucionou o PLN.
+O mecanismo de atenção (self-attention) permite que o modelo relacione qualquer par de tokens
+independentemente da distância no texto, capturando dependências de longo alcance com eficiência.
+
+RAG (Retrieval-Augmented Generation) é uma técnica que combina busca de informações relevantes
+em uma base de dados externa com a capacidade generativa de LLMs, permitindo respostas mais
+precisas e fundamentadas em fatos verificáveis.
